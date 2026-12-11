@@ -358,7 +358,8 @@ p{margin:0}
 .pad:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 #screen-round.spots .scores{display:none!important}
 #screen-round.spots .well,#screen-round.spots #early{display:none}
-#screen-round.spots .arena{height:var(--arena,calc(var(--pd)*2 - 4px));padding:0}     /* two rows of spots, right down to the bottom edge; less once the game is on, if less is used */
+#screen-round.spots .arena{height:var(--arena,calc(var(--pd) - 12px));padding:0}     /* one row of spots along the bottom edge (none, once the game is on, if nobody sits there) */
+#screen-round.spots .bay{margin-inline:-12px}                           /* and the viewer between runs almost edge to edge */
 #screen-round.spots .ask{min-height:calc(1.45*12px*var(--z-label) + 3px + 2.16*var(--z-ask)*clamp(25px,7.6vw,44px))}
 #screen-round.spots .under{display:none}
 /* setting the table: Start sits inside the viewer, where no spot can land on it */
@@ -383,10 +384,12 @@ p{margin:0}
   #screen-round .arena{grid-column:2;grid-row:1/4;align-self:center}
   #screen-round .under{grid-column:2;grid-row:4}
   #screen-round .well{--d:min(24vw,44vh,220px)}
-  #screen-round.spots,#screen-round.spots.notop{padding-top:66px}
-  #screen-round.spots>.col.fill{grid-template-columns:minmax(0,1fr) min(46%,calc(100vh - 96px))}
-  #screen-round.spots .arena{height:auto;align-self:stretch}
-  #screen-round.spots .ask{min-height:calc(1.45*12px*var(--z-label) + 3px + 2.16*var(--z-ask)*clamp(20px,7vh,34px))}
+  /* with a spot each: the question takes the strip along the top (beside Pause), the viewer has all the height under it, and the spots stand in a column at each end */
+  #screen-round.spots,#screen-round.spots.notop{padding-top:14px}
+  #screen-round.spots>.col.fill{display:flex}
+  #screen-round.spots .ask{min-height:calc(1.45*12px*var(--z-label) + 3px + 1.08*var(--z-ask)*clamp(20px,7vh,34px));padding-right:64px}
+  #screen-round.spots .arena{display:none}
+  #screen-round.spots .bay{margin-inline:0;padding-inline:calc(var(--pd) + 8px)}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -499,7 +502,7 @@ p{margin:0}
     <div class="col">
       <h2>How to play</h2>
       <ol class="steps">
-        <li id="rule0" hidden><b>Set the table.</b><span>Lay the phone flat in the middle. Everyone touches the screen once, anywhere there is room. That spot is their button.</span></li>
+        <li id="rule0" hidden><b>Set the table.</b><span>Lay the phone flat in the middle. Everyone touches the screen once, at their own edge. That spot is their button.</span></li>
         <li><b>Read what to wait for.</b><span>Each round names one thing: a carnivore, a landmark in France, a face card.</span></li>
         <li><b id="rule2b">Watch the slides.</b><span id="rule2">After a three, two, one, a new slide comes up every two seconds. Nearly all of them are not it.</span></li>
         <li><b id="rule3b">Hit the button when you see one.</b><span id="rule3">The right slide can be the very first, or take half a minute to turn up. First hand on the button while it's showing wins the round.</span></li>
@@ -1468,7 +1471,7 @@ p{margin:0}
   const state = {
     phase: 'start', round: 0, total: ROUNDS, plan: [], spent: [], players: [], pool: [], shown: {}, bad: {},
     cur: null, idx: -1, slideAt: 0, targetAt: 0, lockUntil: 0, slideTimer: 0, nextAt: 0, leadTimer: 0, leadStep: 0, nopeTimer: 0, armTimer: 0, loadToken: 0,
-    wrongs: [], wrongWho: [], winner: -1, keep: [], seatHold: 0, seatTimer: 0, noteTimer: 0, rt: 0, pts: 1, quick: false, celeTimer: 0, celeSkipAt: 0,
+    wrongs: [], wrongWho: [], winner: -1, keep: [], seatHold: 0, seatTimer: 0, noteTimer: 0, noteUntil: 0, rt: 0, pts: 1, quick: false, celeTimer: 0, celeSkipAt: 0,
     quicks: 0, wrongTaps: 0, missed: 0,
     paused: false, pausedPhase: '', pausedAt: 0, pausedRemain: 0, pendingStart: false, quitTimer: 0
   };
@@ -1657,7 +1660,7 @@ p{margin:0}
     for (let i = 0; i < 6 && size > base * 0.72 && el.getBoundingClientRect().height > 4.4 * parseFloat(getComputedStyle(el).lineHeight); i++) { size *= 0.94; el.style.fontSize = size.toFixed(1) + 'px'; }
   }
   function refit() {
-    measure(); fitMark(); fitResName(); fitResEmoji(); placePads();
+    measure(); fitMark(); fitResName(); fitResEmoji(); fitAsk(); placePads();
     const c = document.querySelector('#slide .card'); if (c) fitCard(c);
     const w = $('win'); if (w && w.clientHeight) $('leadNum').style.fontSize = Math.round(w.clientHeight * 0.6) + 'px';
   }
@@ -2103,7 +2106,7 @@ p{margin:0}
     for (const p of state.players) p.lockUntil = 0;
     $('askEyebrow').textContent = 'Tap when you see';
     $('seatBar').hidden = true;
-    $('qText').textContent = reel.q;
+    $('qText').textContent = reel.q; fitAsk();
     $('slide').replaceChildren();
     $('slideNo').textContent = seats ? `Round ${state.round}/${state.total}` : 'Reel ' + String(state.round).padStart(2, '0');
     $('legend').textContent = '';
@@ -2368,15 +2371,29 @@ p{margin:0}
   // A spot is a player: it has a face, a score and a place (as fractions of the screen, so it survives a resize).
   // A wrong tap locks only that spot, for as long as Settings says (lockSecs); the reel keeps running for everyone else.
   const padEls = [];
-  // How big a spot is. Upright there are three rows of them, one over the question and two under the viewer, and they share
-  // what the viewer can spare; three must still fit across. A phone on its side gives them a column of their own.
+  // How big a spot is. Upright there is one row of them along the top edge and one along the bottom, and the viewer between keeps
+  // its full width: the spots share what is left, as long as three still fit across. A phone on its side gives them a column of their own.
   function padD() {
     const s = $('screen-round'), W = s.clientWidth, H = s.clientHeight, short = Math.min(W, H);
-    const side = W > H && H <= 540;
-    const room = side ? short * 0.25 : (H - 0.85 * (Math.min(W, 600) - 40) * 2 / 3 - 150) / 3;
+    let room = short * 0.25;
+    if (!(W > H && H <= 540)) {
+      const ask = parseFloat(getComputedStyle(s.querySelector('.ask')).minHeight) || 85;      // the question's two lines
+      const view = (Math.min(W - 16, 584) - 18) * 2 / 3 + 26;                                 // the viewer at full width: a 3:2 window, its frame, and the lip its label hangs over
+      room = (H - ask - view - 46) / 2;
+    }
     return Math.min(150, Math.max(Math.min(short * 0.21, 84), Math.min((short - 26) / 3, room)));     // never smaller than about a fifth of a phone's width
   }
   const padR = () => padD() / 2;
+  // On its side with a spot each, the question has exactly one line, because the viewer and the spots are laid out under it:
+  // a long question is set a little smaller rather than allowed a second line.
+  function fitAsk() {
+    const q = $('qText'), s = $('screen-round');
+    q.style.fontSize = '';
+    if (!seats || !(s.clientWidth > s.clientHeight && s.clientHeight <= 540)) return;
+    const base = parseFloat(getComputedStyle(q).fontSize) || 24; let size = base;
+    const lines = () => q.getBoundingClientRect().height / (parseFloat(getComputedStyle(q).lineHeight) || size * 1.08);
+    for (let i = 0; i < 14 && lines() > 1.3 && size > base * 0.5; i++) { size *= 0.94; q.style.fontSize = size.toFixed(1) + 'px'; }
+  }
   function sizeSpots() { const d = padD(); if (d > 0) $('screen-round').style.setProperty('--pd', d.toFixed(1) + 'px'); }      // the screen has no size while it is hidden
   // where a spot may not sit: the question, the viewer and the corner furniture
   function keepOuts() {
@@ -2471,9 +2488,10 @@ p{margin:0}
   }
   // `home` also makes the new place the spot's own, the one it goes back to after a turn of the phone
   function takeRows(plan, home) { for (const [p, fx, fy] of plan.moves) { p.fx = fx; p.fy = fy; if (home) { p.hx = fx; p.hy = fy; } } }
+  // a word in the viewer about why a touch made no spot; it holds for a moment, whatever else repaints
   function seatNote(text) {
-    $('leadNum').textContent = text;
-    clearTimeout(state.noteTimer); state.noteTimer = setTimeout(() => { if (state.phase === 'seats') paintSeats(); }, 1500);
+    $('leadNum').textContent = text; state.noteUntil = performance.now() + 1500;
+    clearTimeout(state.noteTimer); state.noteTimer = setTimeout(() => { if (state.phase === 'seats') paintSeats(); }, 1520);
   }
   function addSeat(x, y) {
     if (state.players.length >= MAX_SEATS) { sound.buzz(); vibrate(40); seatNote('That is everyone\n' + MAX_SEATS + ' spots is the most'); return; }
@@ -2485,12 +2503,15 @@ p{margin:0}
       const plan = planRows([x, y]);
       if (plan && (!spot || far(plan.mine) < far(spot) - 10)) { takeRows(plan, true); spot = plan.mine; }
     }
-    if (!spot) { sound.buzz(); vibrate(40); seatNote('No room left on this screen'); return; }
-    const scr = $('screen-round'), fx = spot[0] / scr.clientWidth, fy = spot[1] / scr.clientHeight;
+    const scr = $('screen-round');
+    if (spot && far(spot) > 0.45 * Math.max(scr.clientWidth, scr.clientHeight)) spot = null;      // the only room is across the table: better to say so than to seat them there
+    if (!spot) { sound.buzz(); vibrate(40); seatNote(seatSlots().length > state.players.length ? 'No room on that side\nTry another edge' : 'No room left on this screen'); return; }
+    const fx = spot[0] / scr.clientWidth, fy = spot[1] / scr.clientHeight;
     state.players.push({ e: takeEmoji(), score: 0, hx: fx, hy: fy, fx, fy, lockUntil: 0, fresh: true });
     sound.click(); vibrate(15);
     state.seatHold = performance.now() + SEAT_HOLD_MS;
     clearTimeout(state.seatTimer); state.seatTimer = setTimeout(paintSeats, SEAT_HOLD_MS + 30);
+    state.noteUntil = 0;
     renderPads(); paintSeats();
   }
   function renderPads() {
@@ -2587,7 +2608,7 @@ p{margin:0}
   function onPadTap(i) {
     const now = performance.now(), p = state.players[i];
     if (!p || state.paused) return;
-    if (state.phase === 'seats') { state.players.splice(i, 1); state.pool.push(p.e); sound.click(); vibrate(15); renderPads(); paintSeats(); return; }
+    if (state.phase === 'seats') { state.players.splice(i, 1); state.pool.push(p.e); sound.click(); vibrate(15); state.noteUntil = 0; renderPads(); paintSeats(); return; }
     if (state.phase === 'ready') { sound.unlock(); startLeader(); return; }
     if ((state.phase !== 'slides' && state.phase !== 'after') || now < state.lockUntil) return;
     if (p.lockUntil > now) { vibrate(20); return; }                      // still counting back in
@@ -2623,7 +2644,7 @@ p{margin:0}
     state.players = state.players.filter(p => p.hx != null);         // only players with a spot sit at this table
     { const scr = $('screen-round'); scr.classList.remove('notop'); scr.style.removeProperty('--arena'); }      // all the room for spots is back while the table is set
     $('askEyebrow').textContent = 'Set the table';
-    $('qText').textContent = 'Touch the screen to make your button';
+    $('qText').textContent = 'Touch the screen to make your button'; fitAsk();
     $('slide').replaceChildren(); $('slideNo').textContent = 'Players';
     const lead = $('leader'); lead.hidden = false; lead.className = 'leader wait seat';
     $('skipBtn').hidden = true; $('giveUp').hidden = true; disarmGiveUp();
@@ -2634,7 +2655,7 @@ p{margin:0}
   }
   function paintSeats() {
     const n = state.players.length;
-    $('leadNum').textContent = n ? plural(n, 'player') + ' in\nTap × on a spot to take it away' : 'Lay the phone flat\nOne touch each, anywhere there is room\nThat spot is your button';
+    if (performance.now() >= state.noteUntil) $('leadNum').textContent = n ? plural(n, 'player') + ' in\nTap × on a spot to take it away' : 'Lay the phone flat\nOne touch each, at your own edge\nThat spot is your button';
     $('seatStart').disabled = !n || performance.now() < state.seatHold;          // Start waits a beat after the last spot lands
   }
   function closeSeats() {

@@ -11,11 +11,12 @@ A party-game prototype. Each round names one thing to wait for: a carnivore, a l
 
 ## A spot each
 
-Settings → Buttons swaps the one shared button for a button per player, the way Tap App does it. Lay the phone flat; before round one everybody touches the screen, and each touch becomes that player's spot. Spots are as big as the screen allows (about a third of a phone's width) and up to eight fit. A spot slides to the nearest free place clear of the question, the viewer and the other spots, and when the table gets crowded everyone is tidied into rows to make room. The × on a spot takes it away.
+Settings → Buttons swaps the one shared button for a button per player, the way Tap App does it. Lay the phone flat; before round one everybody touches the screen at their own edge, and each touch becomes that player's spot.
 
+- The spots keep to one row along the top edge and one along the bottom, so the viewer between them runs almost edge to edge however many are playing. A phone holds five spots (three along the near edge, two along the far one, beside Pause); a tablet holds up to eight. On its side, a phone puts the question along the top, the viewer under it at full height, and a column of spots at each end.
+- Spots are about a third of a phone's width. A spot slides to the nearest free place, a crowded row is tidied to make room, and the × on a spot takes it away.
 - The game knows whose spot was hit, so the points go straight on. Nobody has to say who got it.
 - A wrong tap locks that spot while it cools down: a shadow sweeps off it, with no number to read. Settings sets how long, from 1 to 10 seconds. The reel carries on for everyone else.
-- Once the game is on, the viewer takes back any room the spots are not using.
 - Scores ride on the spots. "Play again" keeps the table as it was set.
 - There is no row of keys under the spots: Start sits inside the viewer, and Skip is on the pause sheet.
 - From a keyboard, the number keys 1 to 8 are the spots.
