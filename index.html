@@ -122,6 +122,13 @@ p{margin:0}
 #slide,#slide>*,.leader{position:absolute;inset:0;width:100%;height:100%}
 #slide img{display:block;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 #slide .draw svg{display:block;width:100%;height:100%}
+/* an emoji slide: one big glyph on paper. And a drawing or an emoji in the photo's place on the slip */
+.card.emo span{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-weight:400;font-stretch:100%;text-transform:none;line-height:1.15;white-space:nowrap;max-width:none}
+.card.emo span.row{display:flex;justify-content:center}
+.card.emo i,.shot.draw .emo i{font-style:normal}
+.shot.draw{overflow:hidden;background:var(--paper)}
+.shot.draw svg{display:block;width:100%;height:100%}
+.shot.draw .emo{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:clamp(40px,15vmin,88px);line-height:1;white-space:nowrap;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .clack{animation:clack .16s linear}
 @keyframes clack{0%{filter:brightness(.15);transform:translateY(-2.5%)}45%{filter:brightness(.7);transform:translateY(.6%)}100%{filter:none;transform:none}}
 /* a title slide: type on paper, for rounds that are names or numbers */
@@ -142,7 +149,8 @@ p{margin:0}
 .lnum{position:relative;z-index:1;line-height:1;font-size:60px}
 .leader.wait::before{display:none}
 .leader.wait{background:#2a2521}
-.leader.wait .lnum{font-family:var(--f-label);font-weight:var(--w-label);font-stretch:100%;letter-spacing:var(--t-label);text-transform:uppercase;font-size:12px!important;opacity:.7}
+.leader.wait .lnum{font-family:var(--f-label);font-weight:var(--w-label);font-stretch:100%;letter-spacing:var(--t-label);text-transform:uppercase;font-size:12px!important;opacity:.7;
+  white-space:pre-line;text-align:center;line-height:1.8;padding:0 14px}
 /* a wrong tap: the slide's name on red tape, and the window rimmed in red */
 #nope{position:absolute;left:9px;bottom:9px;z-index:4;max-width:calc(100% - 18px);overflow:hidden;text-overflow:ellipsis;
   transform:translateY(160%) rotate(-2deg);opacity:0;transition:transform .26s var(--spring),opacity .1s}
@@ -215,6 +223,10 @@ p{margin:0}
 .pbtn b{font-family:var(--f-num);font-weight:var(--w-num);font-stretch:var(--s-num);font-size:24px;line-height:1}
 .pbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--side)}
 .pbtn:disabled{cursor:default;transform:none;background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg);margin-bottom:0}
+.who.compact{gap:8px}
+.who.compact .pbtn{width:56px;height:66px;padding-top:4px;border-radius:13px;gap:2px}
+.who.compact .pbtn .e{font-size:28px}
+.who.compact .pbtn b{font-size:18px}
 /* handing someone their avatar */
 .plate{display:flex;align-items:center;gap:16px;animation:enter .45s var(--spring) both}
 .plate .e{font-size:clamp(84px,26vw,120px);line-height:1;flex:0 0 auto}
@@ -298,6 +310,36 @@ p{margin:0}
 .creds{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:calc(12.5px*var(--z-text));line-height:1.5;-webkit-user-select:text;user-select:text}
 .creds b{font-weight:600}
 
+/* ---------- a spot each: every player's own button, wherever they put a finger down ---------- */
+#screen-round{--pd:66px}
+#screen-round.spots{padding-top:max(76px,calc(var(--pd) + 14px))}
+#pads{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pad{position:absolute;width:var(--pd);height:var(--pd);margin:calc(var(--pd)/-2) 0 0 calc(var(--pd)/-2);padding:0;border:0;border-radius:50%;background:var(--collar);pointer-events:auto;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:left .3s var(--ease),top .3s var(--ease);
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.18),0 8px 14px -8px rgba(0,0,0,.4)}
+.pad .cap{position:absolute;inset:8%;border-radius:50%;display:grid;place-items:center;background:var(--cream);transform:translateY(-5px);
+  box-shadow:0 5px 0 #b3a88e,0 9px 10px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .06s ease,box-shadow .06s ease,background .15s}
+.pad .pe{display:block;font-size:calc(var(--pd)*.44);line-height:1;letter-spacing:0;transform:rotate(var(--rot,0deg));font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pad.down .cap,.pad:active .cap{transform:translateY(-1px);box-shadow:0 1px 0 #b3a88e,0 3px 5px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.5)}
+.pad .ps{position:absolute;left:50%;top:50%;gap:0;height:22px;padding:0 calc(7px - var(--t-label)) 0 7px;font-size:calc(11px*var(--z-label));pointer-events:none;
+  transform:translate(-50%,-50%) rotate(var(--rot,0deg)) translate(calc(var(--pd)*.4),calc(var(--pd)*-.42)) rotate(5deg)}
+.pad.locked{cursor:default}
+.pad.locked .cap{background:#7b7265;transform:translateY(-1px);box-shadow:0 1px 0 #48423a,0 3px 5px rgba(0,0,0,.5)}
+.pad.locked .pe{color:var(--cream);font-family:var(--f-num);font-weight:var(--w-num);font-stretch:var(--s-num);font-size:calc(var(--pd)*.42)}
+.pad.locked::after{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--red) calc(var(--left,0)*360deg),transparent 0);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px));mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px))}
+.pad.fresh{animation:padin .32s var(--spring) both}
+@keyframes padin{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.pad:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+#screen-round.spots .scores{display:none!important}
+#screen-round.spots .well,#screen-round.spots #early{display:none}
+#screen-round.spots .arena{height:clamp(140px,23vh,260px);padding:0}
+#screen-round.spots .ask{min-height:calc(1.45*12px*var(--z-label) + 3px + 2.16*var(--z-ask)*clamp(25px,7.6vw,44px))}
+#screen-round.spots .under{min-height:42px}
+.pill:disabled{opacity:.4;pointer-events:none}
+.opt:disabled{opacity:.4;pointer-events:none}
+.pbtn.won:disabled{background:var(--fg);color:var(--ground);box-shadow:none}
+
 /* a phone on its side: the viewer sits beside the button rather than above it */
 @media (orientation:landscape) and (max-height:540px){
   .screen{padding-block:66px 12px}
@@ -311,6 +353,8 @@ p{margin:0}
   #screen-round .arena{grid-column:2;grid-row:1/4;align-self:center}
   #screen-round .under{grid-column:2;grid-row:4}
   #screen-round .well{--d:min(24vw,44vh,220px)}
+  #screen-round.spots .arena{height:auto;align-self:stretch}
+  #screen-round.spots .ask{min-height:0}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -338,7 +382,7 @@ p{margin:0}
     <div class="col fill">
       <div class="scores" hidden></div>
       <div class="ask">
-        <div class="eyebrow">Tap when you see</div>
+        <div class="eyebrow" id="askEyebrow">Tap when you see</div>
         <p class="question" id="qText"></p>
       </div>
       <div class="bay">
@@ -355,8 +399,9 @@ p{margin:0}
         <div class="tape lg red" id="early">Nope</div>
         <div class="well" id="well"><button class="big" id="bigBtn" type="button" aria-label="Tap when you see it"><span class="legend" id="legend"></span></button></div>
       </div>
-      <div class="row under"><button class="pill ghost small" id="skipBtn" type="button">Skip it</button><button class="pill ghost small" id="giveUp" type="button" hidden>Everyone's out</button></div>
+      <div class="row under"><button class="pill ghost small" id="skipBtn" type="button">Skip it</button><button class="pill ghost small" id="giveUp" type="button" hidden>Everyone's out</button><button class="pill small" id="seatStart" type="button" hidden>Start</button></div>
     </div>
+    <div id="pads"></div>
   </section>
 
   <!-- REVIEW -->
@@ -366,6 +411,7 @@ p{margin:0}
         <div class="tape" id="resEyebrow">Correct</div>
         <div class="found" id="resFound">
           <img class="shot" id="resShot" alt="">
+          <div class="shot draw" id="resDraw" hidden></div>
           <span class="title2" id="resName"></span>
         </div>
         <p class="tapline" id="resTapped"></p>
@@ -421,13 +467,14 @@ p{margin:0}
     <div class="col">
       <h2>How to play</h2>
       <ol class="steps">
-        <li><b>Read what to wait for.</b><span>Each round names one thing: a carnivore, a landmark in France, an EGOT winner.</span></li>
+        <li id="rule0" hidden><b>Set the table.</b><span>Lay the phone flat in the middle. Everyone touches the screen once, anywhere there is room. That spot is their button.</span></li>
+        <li><b>Read what to wait for.</b><span>Each round names one thing: a carnivore, a landmark in France, a face card.</span></li>
         <li><b id="rule2b">Watch the slides.</b><span id="rule2">After a three, two, one, a new slide comes up every two seconds. Nearly all of them are not it.</span></li>
-        <li><b>Hit the button when you see one.</b><span>The right slide can be the very first, or take half a minute to turn up. First hand on the button while it's showing wins the round.</span></li>
+        <li><b id="rule3b">Hit the button when you see one.</b><span id="rule3">The right slide can be the very first, or take half a minute to turn up. First hand on the button while it's showing wins the round.</span></li>
         <li><b>Quick draw.</b><span>Hit it inside eight tenths of a second and the round is worth double.</span></li>
         <li><b>Wrong slide?</b><span id="rule5">The button buzzes and the tape says what you hit. You sit out the rest of the round.</span></li>
         <li><b>It doesn't wait.</b><span>The right slide stays up exactly as long as the others. If it goes by untapped, nobody scores.</span></li>
-        <li><b>Win.</b><span>Winners get an emoji. Most points after ten rounds takes it.</span></li>
+        <li><b>Win.</b><span id="rule7">Winners get an emoji. Most points after ten rounds takes it.</span></li>
       </ol>
       <button class="pill" type="button" data-close="rules">Got it</button>
     </div>
@@ -446,7 +493,15 @@ p{margin:0}
         </div>
       </div>
       <div class="group">
+        <div class="eyebrow">Buttons</div>
+        <div class="opts">
+          <button class="opt" id="seatsOff" type="button"><span class="t">One big button</span><span class="d">Everyone shares it. After a right tap, say who got it.</span></button>
+          <button class="opt" id="seatsOn" type="button"><span class="t">A spot each</span><span class="d">Everyone touches the screen to make their own button. The game knows who tapped, and a wrong tap locks your spot for 5 seconds.</span></button>
+        </div>
+      </div>
+      <div class="group">
         <div class="eyebrow">A wrong tap</div>
+        <p class="hint" id="wrongHint" hidden>With a spot each, a wrong tap locks that spot for 5 seconds and the reel carries on.</p>
         <div class="opts">
           <button class="opt" id="wrongOut" type="button"><span class="t">Sits you out</span><span class="d">The reel stops for a second, then carries on for everyone else.</span></button>
           <button class="opt" id="wrongEnd" type="button"><span class="t">Ends the round</span><span class="d">One wrong tap and nobody scores.</span></button>
@@ -455,8 +510,8 @@ p{margin:0}
       <div class="group">
         <div class="eyebrow">Rounds</div>
         <div class="opts">
-          <button class="opt" id="mixAll" type="button"><span class="t">Photos and words</span><span class="d">Six photo rounds, three of names or numbers, and one memory or counting round.</span></button>
-          <button class="opt" id="mixPhotos" type="button"><span class="t">Photos only</span><span class="d">Animals, landmarks, art, space and flags.</span></button>
+          <button class="opt" id="mixAll" type="button"><span class="t">Mostly pictures</span><span class="d">Nine picture rounds and one of names or numbers.</span></button>
+          <button class="opt" id="mixPhotos" type="button"><span class="t">Pictures only</span><span class="d">Photos, emoji and drawings.</span></button>
         </div>
       </div>
       <div class="group">
@@ -526,7 +581,9 @@ p{margin:0}
   const LEAD_STEP_MS = 620;     // each beat of the three, two, one
   const LATE_SHOW_MS = 1200;    // how long "Missed it" holds the screen
   const START_LOCK_MS = 150;
-  const MIX = { all: { animals: 2, landmarks: 1, art: 1, planets: 1, flags: 1, words: 3, memory: 1 }, photos: { animals: 3, landmarks: 2, art: 1, planets: 1, flags: 2, words: 0, memory: 1 } };
+  const MIX = { all: { animals: 2, landmarks: 1, art: 1, planets: 1, flags: 1, emoji: 1, drawn: 2, words: 1 }, photos: { animals: 2, landmarks: 2, art: 1, planets: 1, flags: 1, emoji: 1, drawn: 2, words: 0 } };
+  const LOCK_MS = 5000, MAX_SEATS = 8;   // a spot each: how long a wrong tap locks a spot, and how many spots a table can hold
+  const SEAT_HOLD_MS = 1100;             // and how long Start stays shut after a spot lands, so a finger still on its way down cannot start the game
 
   // ───────────── the slides: what each photo is called when the machine names it ─────────────
   const NAMES = {
@@ -539,7 +596,7 @@ p{margin:0}
     polarbear: 'Polar bear', macaw: 'Scarlet macaw', chickens: 'Chickens', cow: 'Cow', dog: 'German shepherd', duck: 'Duck', owl: 'Owl', sheep: 'Sheep',
     chichen: 'Chichén Itzá, Mexico', redeemer: 'Christ the Redeemer, Rio de Janeiro', colosseum: 'The Colosseum, Rome', greatwall: 'The Great Wall of China',
     machu: 'Machu Picchu, Peru', petra: 'Petra, Jordan', taj: 'The Taj Mahal, India', bent: 'The Bent Pyramid, Egypt', gizapyr: 'The Great Pyramid of Giza',
-    meidum: 'Meidum Pyramid, Egypt', redpyr: 'The Red Pyramid, Egypt', giza3: 'The Pyramids of Giza', arles: 'Arles Amphitheatre, France',
+    meidum: 'Meidum Pyramid, Egypt', redpyr: 'The Red Pyramid, Egypt', giza3: 'The Pyramids of Giza', arles: 'Arles Amphitheater, France',
     chambord: 'Château de Chambord, France', chenonceau: 'Château de Chenonceau, France', carcassonne: 'Carcassonne, France', eiffel: 'The Eiffel Tower, Paris',
     montstmichel: 'Mont-Saint-Michel, France', papes: 'Palais des Papes, Avignon', pontdugard: 'Pont du Gard, France', reims: 'Reims Cathedral, France',
     notredame: 'Notre-Dame de Paris', louvre: 'The Louvre, Paris', berlindom: 'Berlin Cathedral', brandenburg: 'Brandenburg Gate, Berlin',
@@ -699,7 +756,7 @@ p{margin:0}
            ['parthenon', 'The Acropolis was a finalist in 2007. It missed the cut.'], 'montstmichel', 'lincoln', 'rushmore', 'brandenburg', 'golden', 'hawa', 'towerbridge', 'notredame',
            'louvre', 'qutub', 'pisa', 'empire', 'capitol', 'nagoya', 'carcassonne', 'chambord'] },
     { id: 'romans', pool: 'landmarks', q: 'something the Romans built',
-      yes: [['colosseum', 'Finished in AD 80.'], ['pontdugard', 'A first-century aqueduct.'], ['arles', 'The amphitheatre at Arles, about AD 90.'], ['trierbaths', 'The Imperial Baths at Trier, fourth century.']],
+      yes: [['colosseum', 'Finished in AD 80.'], ['pontdugard', 'A first-century aqueduct.'], ['arles', 'The amphitheater at Arles, about AD 90.'], ['trierbaths', 'The Imperial Baths at Trier, fourth century.']],
       no: [['parthenon', 'Greek, and about 500 years older than the Colosseum.'], ['brandenburg', 'Prussian, 1791.'], ['lincoln', 'American, 1922. It only looks ancient.'],
            ['petra', 'Carved by the Nabataeans.'], ['pisa', 'Medieval. Begun in 1173.'], ['sanmarcos', 'Spanish, 1695.'], ['gizapyr', 'Egyptian, and older than Rome itself.'],
            'reims', 'notredame', 'berlindom', 'worms', 'montstmichel', 'papes', 'sumter', 'taj', 'machu', 'greatwall', 'chichen', 'neuschwanstein', 'towerbridge', 'capitol', 'chambord', 'eilean'] },
@@ -814,7 +871,7 @@ p{margin:0}
       yes: F('au nz fj tv'), no: F('us lr my ws to no is dk gr do cu cl ge ch pa cr th fr nl ru ca in za jm') },
     { id: 'nordic', pool: 'flags', q: 'a Nordic cross',
       yes: F('dk se no fi is'),
-      no: [['flag-ch', 'A cross, but a centred one.'], ['flag-jm', 'A saltire.']].concat(F('gr ge to do us fr nl ru th cr ca tr pk id au nz cu pa')) },
+      no: [['flag-ch', 'A cross, but a centered one.'], ['flag-jm', 'A saltire.']].concat(F('gr ge to do us fr nl ru th cr ca tr pk id au nz cu pa')) },
     { id: 'samflag', pool: 'flags', q: 'the flag of a South American country',
       yes: F('ar br cl co ec pe uy ve bo py'),
       no: [['flag-mx', 'North America.'], ['flag-cu', 'The Caribbean.'], ['flag-cr', 'Central America.'], ['flag-pa', 'Central America.']].concat(F('hn gt es pt it ie ro lt et gh ph jm do')) },
@@ -842,7 +899,7 @@ p{margin:0}
       no: [['flag-ch', 'The Winter Games twice, at St. Moritz. Never the Summer ones.'], ['flag-no', 'The Winter Games twice. Never the Summer ones.'],
            ['flag-ar', 'Buenos Aires hosted the Youth Olympics in 2018, but never the Games themselves.'], ['flag-tr', 'Istanbul has bid five times and lost five times.'],
            ['flag-hu', 'Budapest has bid several times. Never chosen.']].concat(F('in za eg ie pt dk nz th ng ke pk cl co pe cu jm ph id')) },
-    { id: 'rwb', pool: 'flags', q: 'a flag that is only red, white and blue', yn: 'Red, white and blue, and nothing else.', nn: 'Count the colours again.',
+    { id: 'rwb', pool: 'flags', q: 'a flag that is only red, white and blue', yn: 'Red, white and blue, and nothing else.', nn: 'Count the colors again.',
       yes: F('us fr gb nl ru cu cl th cr pa no is lr au nz ws'),
       no: [['flag-tv', 'So close. The stars are yellow.'], ['flag-my', 'So close. The moon and star are yellow.'], ['flag-ph', 'So close. The sun and stars are yellow.'],
            ['flag-kr', 'Red, white, blue and black.'], ['flag-jp', 'Only red and white.'], ['flag-ch', 'Only red and white.'], ['flag-dk', 'Only red and white.'], ['flag-ca', 'Only red and white.'],
@@ -941,7 +998,7 @@ p{margin:0}
       no: [['Imagine', 'John Lennon, solo, in 1971.'], ['Band on the Run', 'Paul McCartney and Wings.'], ['My Sweet Lord', 'George Harrison, solo.'],
            ['Live and Let Die', 'Paul McCartney and Wings, for a Bond film.'], ['Photograph', 'Ringo Starr, solo.'], ['Maybe I\'m Amazed', 'Paul McCartney, solo.'], ['Jealous Guy', 'John Lennon, solo.'],
            ['Instant Karma!', 'John Lennon, as a solo single.'], ['(I Can\'t Get No) Satisfaction', 'The Rolling Stones.'], ['Ruby Tuesday', 'The Rolling Stones.'], ['Paint It Black', 'The Rolling Stones.'],
-           ['Good Vibrations', 'The Beach Boys.'], ['God Only Knows', 'The Beach Boys. Paul McCartney has called it a favourite.'], ['Waterloo Sunset', 'The Kinks.'], ['My Generation', 'The Who.'],
+           ['Good Vibrations', 'The Beach Boys.'], ['God Only Knows', 'The Beach Boys. Paul McCartney has called it a favorite.'], ['Waterloo Sunset', 'The Kinks.'], ['My Generation', 'The Who.'],
            ['Mrs. Robinson', 'Simon & Garfunkel.'], ['I\'m a Believer', 'The Monkees.'], ['Daydream Believer', 'The Monkees.'], ['The House of the Rising Sun', 'The Animals.'], ['Wild Thing', 'The Troggs.'],
            ['Space Oddity', 'David Bowie.'], ['Wonderwall', 'Oasis.'], ['Bohemian Rhapsody', 'Queen.'], ['Mr. Tambourine Man', 'Bob Dylan wrote it. The Byrds had the hit.'],
            ['California Dreamin\'', 'The Mamas & the Papas.'], ['Sunshine of Your Love', 'Cream.'], ['Happy Together', 'The Turtles.'], ['A Whiter Shade of Pale', 'Procol Harum.'],
@@ -992,7 +1049,7 @@ p{margin:0}
             ['Frutiger', 'Drawn for the signs at Charles de Gaulle airport.'], ['Univers', 'Adrian Frutiger, 1957.'], ['Akzidenz-Grotesk', 'Berlin, 1898. An ancestor of Helvetica.'],
             ['Caslon', 'The first printing of the Declaration of Independence was set in it.'], ['Franklin Gothic', 'Morris Fuller Benton, early 1900s.']],
       no: [['Veranda', 'A porch. The typeface is Verdana.'], ['Ariel', 'A sprite in The Tempest, or a mermaid. The typeface is Arial.'], ['Tacoma', 'A city in Washington. The typeface is Tahoma.'],
-           ['Helvetia', 'The Latin name for Switzerland. The typeface is Helvetica.'], ['Pantone', 'A colour-matching system.'], ['Magenta', 'A colour: the M in CMYK.'],
+           ['Helvetia', 'The Latin name for Switzerland. The typeface is Helvetica.'], ['Pantone', 'A color-matching system.'], ['Magenta', 'A color: the M in CMYK.'],
            ['Kerning', 'The spacing between two letters.'], ['Leading', 'The space between lines.'], ['Serif', 'The little feet on some letters.'], ['Ligature', 'Two letters joined into one.'],
            ['Lorem Ipsum', 'Placeholder text.'], ['Letterpress', 'A way of printing.'], ['Risograph', 'A printing machine.'], ['Linotype', 'A typesetting machine, and the company that made it.'],
            ['Bézier', 'A kind of curve. Letters are drawn with them.'], ['Colophon', 'The note at the back of a book saying how it was made.'], ['Ampersand', 'The & sign.'],
@@ -1013,7 +1070,7 @@ p{margin:0}
             ['Croquet ball', 'About three and five-eighths inches. A baseball is under three.'], ['Shot put', 'Four to five inches of solid metal.'], ['Football', 'Not round, but bigger: about 11 inches long.'],
             ['Wrecking ball', 'Considerably.'], 'Soccer ball', 'Volleyball', 'Beach ball', 'Medicine ball', 'Dodgeball', 'Kickball', 'Rugby ball', 'Water polo ball', 'Tetherball', 'Disco ball'],
       no: [['Baseball', 'Exactly the size of a baseball.'], ['Tennis ball', 'A little smaller: about 2.6 inches across, to a baseball\'s 2.9.'], ['Golf ball', '1.68 inches across.'],
-           ['Ping-pong ball', '40 millimetres: about an inch and a half.'], ['Billiard ball', 'Two and a quarter inches.'], ['Lacrosse ball', 'About two and a half inches.'],
+           ['Ping-pong ball', '40 millimeters: about an inch and a half.'], ['Billiard ball', 'Two and a quarter inches.'], ['Lacrosse ball', 'About two and a half inches.'],
            ['Racquetball', 'Two and a quarter inches.'], ['Squash ball', 'About an inch and a half.'], ['Snooker ball', 'A bit over two inches.'], ['Hacky sack', 'About two inches.'],
            ['Eyeball', 'About an inch across.'], ['Pinball', 'A steel ball about an inch across.'], ['Paintball', 'About two-thirds of an inch.'], ['Meatball', 'Not unless something has gone wrong.'],
            'Gumball', 'Mothball', 'Marble', 'Malt ball'] },
@@ -1032,7 +1089,7 @@ p{margin:0}
            ['Hairs on your head', 'About 100,000.'], ['Heartbeats in a day', 'About 100,000.'], ['Words in War and Peace', 'Under 600,000.'], ['Words in The Lord of the Rings', 'Under half a million.'],
            ['Words in the King James Bible', 'Just under 800,000.'], ['Dollars in a Monopoly bank', 'About $20,000.'], ['Two to the tenth power', '1,024.'], ['A dozen dozen dozens', '1,728.'],
            ['Keys on a piano', '88.'], ['Bones in your body', '206.']] },
-    { id: 'crayola', pool: 'words', words: true, x: 'realfake', q: 'a real Crayola crayon colour', yn: 'A real Crayola crayon.', nn: 'Not a Crayola crayon.',
+    { id: 'crayola', pool: 'words', words: true, x: 'realfake', q: 'a real Crayola crayon color', yn: 'A real Crayola crayon.', nn: 'Not a Crayola crayon.',
       yes: ['Macaroni and Cheese', 'Purple Mountains\' Majesty', 'Razzmatazz', 'Tickle Me Pink', 'Outer Space', 'Mauvelous', 'Jazzberry Jam', 'Fuzzy Wuzzy', 'Inchworm', 'Wild Blue Yonder', 'Timberwolf',
             'Neon Carrot', 'Atomic Tangerine', 'Laser Lemon', 'Screamin\' Green', 'Robin\'s Egg Blue', 'Burnt Sienna', 'Granny Smith Apple', 'Unmellow Yellow', 'Manatee', 'Banana Mania', 'Electric Lime',
             'Outrageous Orange', 'Mango Tango', 'Razzle Dazzle Rose', 'Tumbleweed', 'Purple Pizzazz'],
@@ -1188,30 +1245,108 @@ p{margin:0}
     { id: 'roman', pool: 'words', words: true, num: true, x: 'sums', q: 'a Roman numeral bigger than 100',
       yes: [['CI', '101.'], ['CIV', '104.'], ['CIX', '109.'], ['CXI', '111.'], ['CXL', '140.'], ['CXC', '190.'], ['CC', '200.'], ['CCL', '250.'], ['CD', '400.'], ['D', '500.'], ['DC', '600.'], ['CM', '900.'], ['M', '1,000.'], ['MC', '1,100.'], ['MCM', '1,900.'], ['MM', '2,000.'], ['CL', '150.'], ['CLX', '160.'], ['DL', '550.']],
       no: [['C', 'Exactly 100. Not bigger.'], ['XCIX', '99.'], ['XC', '90.'], ['XCV', '95.'], ['XCVIII', '98.'], ['LXXXIX', '89.'], ['LXXX', '80.'], ['LX', '60.'], ['L', '50.'], ['XL', '40.'], ['XLIX', '49.'], ['LIX', '59.'], ['LXIV', '64.'], ['LXXVII', '77.'], ['XIX', '19.'], ['XXX', '30.'], ['IX', '9.'], ['VIII', '8.'], ['LXXXVIII', '88.'], ['XCIV', '94.']] },
-    { id: 'pod', pool: 'words', words: true, x: 'groups', q: 'an animal whose group is called a pod', yn: 'A pod.',
-      yes: ['Dolphins', 'Whales', 'Orcas', 'Porpoises', 'Narwhals', 'Seals', 'Pelicans'],
-      no: [['Sharks', 'A shiver.'], ['Fish', 'A school.'], ['Jellyfish', 'A smack.'], ['Otters', 'A raft.'], ['Penguins', 'A colony, or a waddle.'], ['Crabs', 'A cast.'], ['Ducks', 'A raft, on the water.'], ['Geese', 'A gaggle.'], ['Turtles', 'A bale.'], ['Crocodiles', 'A bask.'], ['Frogs', 'An army.'], ['Stingrays', 'A fever.'], ['Oysters', 'A bed.'], ['Swans', 'A bevy.'], ['Flamingos', 'A flamboyance.'], ['Trout', 'A hover.'], ['Salmon', 'A run.'], ['Barracudas', 'A battery.'], ['Lions', 'A pride.'], ['Wolves', 'A pack.'], ['Bees', 'A swarm.'], ['Crows', 'A murder.']] },
-    { id: 'pack', pool: 'words', words: true, x: 'groups', q: 'an animal whose group is called a pack',
-      yes: [['Wolves', 'The original pack.'], ['Dogs', 'A pack.'], ['African wild dogs', 'A pack.'], ['Coyotes', 'A pack, or a band.'], ['Dingoes', 'A pack.'], ['Jackals', 'A pack.']],
-      no: [['Lions', 'A pride.'], ['Hyenas', 'A clan, or a cackle.'], ['Foxes', 'A skulk.'], ['Tigers', 'An ambush.'], ['Bears', 'A sleuth.'], ['Cats', 'A clowder.'], ['Meerkats', 'A mob.'], ['Lemurs', 'A conspiracy.'], ['Ferrets', 'A business.'], ['Leopards', 'A leap.'], ['Cheetahs', 'A coalition.'], ['Badgers', 'A cete.'], ['Kangaroos', 'A mob.'], ['Gorillas', 'A troop.'], ['Baboons', 'A troop.'], ['Elephants', 'A herd.'], ['Crows', 'A murder.'], ['Camels', 'A caravan.'], ['Dolphins', 'A pod.'], ['Sheep', 'A flock.'], ['Rhinos', 'A crash.'], ['Owls', 'A parliament.']] },
     { id: 'groupname', pool: 'words', words: true, x: 'groups', q: 'a real name for a group of animals', yn: 'A real one.',
       yes: ['A murder of crows', 'A parliament of owls', 'A crash of rhinos', 'A tower of giraffes', 'A dazzle of zebras', 'An unkindness of ravens', 'A flamboyance of flamingos', 'A business of ferrets', 'A prickle of porcupines', 'A bloat of hippos', 'An exaltation of larks', 'A conspiracy of lemurs', 'A raft of otters', 'A shrewdness of apes', 'A murmuration of starlings', 'A smack of jellyfish', 'A gaggle of geese', 'An ambush of tigers', 'A leap of leopards', 'A wisdom of wombats', 'A skulk of foxes', 'A pandemonium of parrots', 'A caravan of camels', 'A mob of kangaroos', 'A cackle of hyenas', 'A convocation of eagles', 'A knot of toads', 'An army of frogs', 'A shiver of sharks', 'An embarrassment of pandas', 'A kaleidoscope of butterflies', 'A sleuth of bears', 'A clowder of cats', 'A fever of stingrays'],
       no: [['A murder of ravens', 'That is an unkindness. Crows get the murder.'], ['A parliament of crows', 'That is a murder. Owls get the parliament.'], ['A crash of hippos', 'That is a bloat. Rhinos get the crash.'], ['A tower of zebras', 'That is a dazzle. Giraffes get the tower.'], ['A dazzle of flamingos', 'That is a flamboyance. Zebras get the dazzle.'], ['A pride of tigers', 'That is an ambush. Lions get the pride.'], ['A flamboyance of parrots', 'That is a pandemonium. Flamingos get the flamboyance.'], ['A smack of sharks', 'That is a shiver. Jellyfish get the smack.'], ['A shiver of jellyfish', 'That is a smack. Sharks get the shiver.'], ['A raft of frogs', 'That is an army. Otters get the raft.'], ['A caravan of kangaroos', 'That is a mob. Camels get the caravan.'], ['A mob of camels', 'That is a caravan. Kangaroos get the mob.'], ['A cackle of geese', 'That is a gaggle. Hyenas get the cackle.'], ['A gaggle of hyenas', 'That is a cackle. Geese get the gaggle.'], ['An exaltation of eagles', 'That is a convocation. Larks get the exaltation.'], ['A convocation of larks', 'That is an exaltation. Eagles get the convocation.'], ['A skulk of bears', 'That is a sleuth. Foxes get the skulk.'], ['A sleuth of foxes', 'That is a skulk. Bears get the sleuth.'], ['A business of lemurs', 'That is a conspiracy. Ferrets get the business.'], ['A conspiracy of ferrets', 'That is a business. Lemurs get the conspiracy.'], ['A wisdom of owls', 'That is a parliament. Wombats get the wisdom.'], ['A bloat of rhinos', 'That is a crash. Hippos get the bloat.'], ['A knot of frogs', 'That is an army. Toads get the knot.'], ['A clowder of leopards', 'That is a leap. Cats get the clowder.']] },
-    // ---- memory: nothing to know, only what has already gone by. Their slides are generated (genRound).
-    { id: 'hundred', pool: 'memory', gen: 'count', q: 'at least 100 of something', yes: [], no: [] },
-    { id: 'repeat', pool: 'memory', gen: 'repeat', q: 'a picture you have already seen this round', yes: [], no: [] },
-    { id: 'alpha', pool: 'memory', gen: 'alpha', words: true, q: 'the first word out of alphabetical order', yes: [], no: [] },
-    { id: 'drop', pool: 'memory', gen: 'drop', words: true, num: true, q: 'a number smaller than the one before it', yes: [], no: [] },
+    // two memory reels in words: nothing to know, only what has already gone by. Their slides are generated (genRound).
+    { id: 'alpha', pool: 'words', gen: 'alpha', words: true, q: 'the first word out of alphabetical order', yes: [], no: [] },
+    { id: 'drop', pool: 'words', gen: 'drop', words: true, num: true, q: 'a number smaller than the one before it', yes: [], no: [] },
+    // ---- emoji: pictures every phone already carries. Entries are 'emoji|name'; the name goes on the tape and the slip.
+    { id: 'pod', pool: 'emoji', emoji: true, x: 'groups', q: 'an animal whose group is called a pod', yn: 'A pod.',
+      yes: ['🐬|Dolphins', '🐋|Whales', '🦭|Seals', ['🦛|Hippos', 'A pod, or a bloat.']],
+      no: [['🦈|Sharks', 'A shiver.'], ['🐟|Fish', 'A school.'], ['🦦|Otters', 'A raft.'], ['🐧|Penguins', 'A colony, or a waddle.'], ['🦀|Crabs', 'A cast.'], ['🦆|Ducks', 'A raft, on the water.'],
+           ['🐢|Turtles', 'A bale.'], ['🐊|Crocodiles', 'A bask.'], ['🐸|Frogs', 'An army.'], ['🦢|Swans', 'A bevy.'], ['🦩|Flamingos', 'A flamboyance.'], ['🦁|Lions', 'A pride.'], ['🐺|Wolves', 'A pack.'],
+           ['🐝|Bees', 'A swarm.'], ['🦉|Owls', 'A parliament.'], ['🐘|Elephants', 'A herd.'], ['🦒|Giraffes', 'A tower.'], ['🦓|Zebras', 'A dazzle.'], ['🦏|Rhinos', 'A crash.'], ['🐒|Monkeys', 'A troop.'],
+           ['🦘|Kangaroos', 'A mob.'], ['🐪|Camels', 'A caravan.'], ['🦜|Parrots', 'A pandemonium.']] },
+    { id: 'pack', pool: 'emoji', emoji: true, x: 'groups', q: 'an animal whose group is called a pack',
+      yes: [['🐺|Wolves', 'The original pack.'], ['🐕|Dogs', 'A pack.'], ['🐀|Rats', 'A pack, or a mischief.']],
+      no: [['🦁|Lions', 'A pride.'], ['🦊|Foxes', 'A skulk.'], ['🐅|Tigers', 'An ambush.'], ['🐻|Bears', 'A sleuth.'], ['🐈|Cats', 'A clowder.'], ['🐆|Leopards', 'A leap.'], ['🦡|Badgers', 'A cete.'],
+           ['🦘|Kangaroos', 'A mob.'], ['🦍|Gorillas', 'A troop.'], ['🐒|Monkeys', 'A troop.'], ['🐘|Elephants', 'A herd.'], ['🐪|Camels', 'A caravan.'], ['🐬|Dolphins', 'A pod.'], ['🐑|Sheep', 'A flock.'],
+           ['🦏|Rhinos', 'A crash.'], ['🦉|Owls', 'A parliament.'], ['🦓|Zebras', 'A dazzle.'], ['🦒|Giraffes', 'A tower.'], ['🐝|Bees', 'A swarm.'], ['🦩|Flamingos', 'A flamboyance.'],
+           ['🐎|Horses', 'A herd.'], ['🦌|Deer', 'A herd.'], ['🐿️|Squirrels', 'A scurry.'], ['🦔|Hedgehogs', 'An array.'], ['🦃|Turkeys', 'A rafter.'], ['🦚|Peacocks', 'An ostentation.']] },
+    { id: 'herd', pool: 'emoji', emoji: true, x: 'groups', q: 'an animal whose group is called a herd', yn: 'A herd.',
+      yes: ['🐘|Elephants', '🐄|Cattle', '🦌|Deer', '🐎|Horses', '🦬|Bison', '🐐|Goats', '🦙|Llamas', '🐃|Buffalo', ['🦓|Zebras', 'A herd, or more grandly a dazzle.']],
+      no: [['🦁|Lions', 'A pride.'], ['🐺|Wolves', 'A pack.'], ['🐟|Fish', 'A school.'], ['🐝|Bees', 'A swarm.'], ['🦉|Owls', 'A parliament.'], ['🦊|Foxes', 'A skulk.'], ['🐻|Bears', 'A sleuth.'],
+           ['🐈|Cats', 'A clowder.'], ['🦈|Sharks', 'A shiver.'], ['🐧|Penguins', 'A colony.'], ['🦩|Flamingos', 'A flamboyance.'], ['🐒|Monkeys', 'A troop.'], ['🦅|Eagles', 'A convocation.'], ['🐜|Ants', 'A colony.'],
+           ['🦇|Bats', 'A colony.'], ['🐸|Frogs', 'An army.'], ['🐢|Turtles', 'A bale.'], ['🐊|Crocodiles', 'A bask.'], ['🦜|Parrots', 'A pandemonium.'], ['🦃|Turkeys', 'A rafter.'], ['🦚|Peacocks', 'An ostentation.'],
+           ['🐿️|Squirrels', 'A scurry.'], ['🦔|Hedgehogs', 'An array.'], ['🦡|Badgers', 'A cete.'], ['🐆|Leopards', 'A leap.'], ['🐅|Tigers', 'An ambush.'], ['🦍|Gorillas', 'A troop.']] },
+    { id: 'balls', pool: 'emoji', emoji: true, x: 'bigwords', q: 'a ball bigger than a baseball', yn: 'A ball, and bigger than a baseball.', nn: 'Smaller than a baseball.',
+      yes: ['🏀|Basketball', '⚽|Soccer ball', '🏐|Volleyball', ['🥎|Softball', 'Bigger, and not soft.'], ['🎳|Bowling ball', 'Eight and a half inches across.'],
+            ['🏈|Football', 'Not round, but bigger: about 11 inches long.'], '🏉|Rugby ball'],
+      no: [['⚾|Baseball', 'Exactly the size of a baseball.'], ['🎾|Tennis ball', 'A little smaller: about 2.6 inches across, to a baseball\'s 2.9.'], ['🎱|Billiard ball', 'Two and a quarter inches.'],
+           ['🏓|Ping-pong ball', '40 millimeters: about an inch and a half.'], ['🥍|Lacrosse ball', 'About two and a half inches.'], ['👁️|Eyeball', 'About an inch across.'], ['🥚|Egg', 'Smaller, and not a ball.'],
+           ['🍒|Cherries', 'Smaller, and not balls.'], ['🍉|Watermelon', 'Bigger, but not a ball.'], ['🎃|Pumpkin', 'Bigger, but not a ball.'],
+           ['🍩|Doughnut', 'Not a ball.'], ['🎈|Balloon', 'Bigger, but not a ball.']] },
+    { id: 'treefruit', pool: 'emoji', emoji: true, q: 'a fruit that grows on a tree', yn: 'It grows on a tree.',
+      yes: ['🍎|Apple', '🍐|Pear', '🍊|Orange', '🍋|Lemon', '🍑|Peach', '🍒|Cherries', '🥭|Mango', ['🫒|Olives', 'A fruit, and from a tree.'],
+            ['🥑|Avocado', 'A fruit, and from a tree.']],
+      no: [['🍌|Banana', 'The banana plant is a giant herb, not a tree.'], ['🍍|Pineapple', 'From the middle of a spiky plant on the ground.'], ['🍓|Strawberry', 'On a low plant, close to the ground.'],
+           ['🍇|Grapes', 'On a vine.'], ['🍉|Watermelon', 'On a vine along the ground.'], ['🍈|Melon', 'On a vine along the ground.'], ['🫐|Blueberries', 'On a bush.'], ['🥝|Kiwi', 'On a vine.'],
+           ['🍅|Tomato', 'A fruit, but on a vine.'], ['🥒|Cucumber', 'On a vine.'], ['🍆|Eggplant', 'On a bushy plant.'], ['🥜|Peanuts', 'Underground.'], ['🌽|Corn', 'On a stalk.'],
+           ['🎃|Pumpkin', 'On a vine along the ground.'], ['🥕|Carrot', 'A root.'], ['🥔|Potato', 'Underground.'], ['🌶️|Chili pepper', 'A fruit, but on a small plant.']] },
+    { id: 'strings', pool: 'emoji', emoji: true, q: 'an instrument with strings', yn: 'Strings.', nn: 'No strings.',
+      yes: ['🎸|Guitar', '🎻|Violin', '🪕|Banjo'],
+      no: [['🪀|Yo-yo', 'A string, but not an instrument.'], ['🪁|Kite', 'A string, but not an instrument.'], ['🏹|Bow and arrow', 'One string, but not an instrument.'], ['🧶|Yarn', 'All string, but not an instrument.'],
+           ['🎣|Fishing rod', 'A line, but not an instrument.'], ['🎺|Trumpet', 'Brass and breath.'], ['🎷|Saxophone', 'A reed.'], ['🥁|Drum', 'A skin.'], ['🪘|Hand drum', 'A skin.'], ['🪗|Accordion', 'Reeds and bellows.'], ['📯|Horn', 'Brass and breath.'],
+           ['🔔|Bell', 'Metal, struck.'], ['🎤|Microphone', 'Not an instrument.'], ['🎧|Headphones', 'Not an instrument.'], ['📻|Radio', 'Not an instrument.'], ['🎼|Sheet music', 'What you play from.'],
+           ['📣|Megaphone', 'Not an instrument.']] },
+    { id: 'wheels', pool: 'emoji', emoji: true, q: 'something with wheels', yn: 'Wheels.', nn: 'No wheels.',
+      yes: ['🚲|Bicycle', '🛴|Scooter', '🛹|Skateboard', '🚗|Car', '🚜|Tractor', '🛼|Roller skate', '🚂|Steam engine', '🛒|Shopping cart', '🦽|Wheelchair', ['✈️|Airplane', 'Wheels down for landing.'],
+            '🚌|Bus', '🏍️|Motorcycle', '🚑|Ambulance', '🛺|Auto rickshaw'],
+      no: ['⛵|Sailboat', '🛶|Canoe', '🚀|Rocket', ['🛷|Sled', 'Runners, not wheels.'], ['⛸️|Ice skate', 'A blade, not wheels.'], '🎿|Skis', '🪂|Parachute', '🛸|Flying saucer', '🚤|Speedboat', '🛳️|Ship',
+           ['🏂|Snowboarder', 'A board with no wheels.'], ['🏄|Surfer', 'A board with no wheels.'], '🎈|Balloon', '🪁|Kite', '🐎|Horse', '⚓|Anchor'] },
+    { id: 'insect', pool: 'emoji', emoji: true, q: 'an insect', yn: 'Six legs: an insect.', nn: 'Not an insect.',
+      yes: ['🐝|Bee', '🦋|Butterfly', '🐜|Ant', '🐞|Ladybug', '🪲|Beetle', '🦗|Cricket', '🪰|Fly', '🦟|Mosquito', '🪳|Cockroach', ['🐛|Caterpillar', 'A young butterfly or moth. Still an insect.']],
+      no: [['🕷️|Spider', 'Eight legs: an arachnid.'], ['🦂|Scorpion', 'Eight legs: an arachnid.'], ['🐌|Snail', 'A mollusk.'], ['🪱|Worm', 'No legs at all.'], ['🦐|Shrimp', 'A crustacean.'],
+           ['🦀|Crab', 'A crustacean.'], ['🦞|Lobster', 'A crustacean.'], ['🕸️|Spider web', 'A spider made that.'], '🦎|Lizard', '🐸|Frog', '🦇|Bat', '🐦|Bird', '🐭|Mouse', '🐙|Octopus', '🐍|Snake', '🐢|Turtle'] },
+    { id: 'ballsport', pool: 'emoji', emoji: true, q: 'a sport played with a ball', yn: 'There is a ball in it.', nn: 'No ball.',
+      yes: ['⚽|Soccer', '🏀|Basketball', '🏈|Football', '⚾|Baseball', '🎾|Tennis', '🏐|Volleyball', '🏉|Rugby', '🎳|Bowling', '🏏|Cricket', '🏑|Field hockey', '🥍|Lacrosse', '🏓|Table tennis', '⛳|Golf',
+            '🎱|Pool', '🤾|Handball', '🤽|Water polo'],
+      no: [['🏒|Ice hockey', 'A puck.'], ['🏸|Badminton', 'A shuttlecock.'], ['🥌|Curling', 'A stone.'], ['🥏|Frisbee', 'A disc.'], ['🎯|Darts', 'Darts.'], '🥊|Boxing', '🥋|Judo', '🤺|Fencing', '🏹|Archery',
+           '🎿|Skiing', '⛸️|Ice skating', '🏊|Swimming', '🚴|Cycling', '🏇|Horse racing', '🤼|Wrestling', '🏋️|Weightlifting', '🛹|Skateboarding', '🏄|Surfing', '🚣|Rowing', '🤿|Diving', '🎣|Fishing'] },
+    { id: 'tongue', pool: 'emoji', emoji: true, q: 'a face sticking its tongue out', yn: 'Tongue out.', nn: 'The tongue stays in.',
+      yes: ['😛|Tongue out', '😜|Winking, tongue out', '😝|Squinting, tongue out', '🤪|Zany face', ['😋|Yum face', 'Licking its lips counts.']],
+      no: [['👅|Just a tongue', 'A tongue, but no face.'], ['🤤|Drooling', 'Drool, not a tongue.'], ['👄|Lips', 'No face, and no tongue.'],
+           '😀|Grinning', '😃|Big grin', '😄|Smiling eyes', '😁|Beaming', '😆|Squinting laugh', '😅|Sweating grin', '😂|Tears of joy', '🙂|Slight smile', '😉|Winking', '😊|Blushing smile', '😍|Heart eyes',
+           '😘|Blowing a kiss', '😎|Sunglasses', '🤓|Nerd face', '😏|Smirking', '😮|Open mouth', '😴|Sleeping', '🤔|Thinking', '🙄|Rolling eyes', '😬|Grimacing', '😇|Halo', '🥳|Party face', '😱|Screaming',
+           '🤐|Zipped mouth', '😷|Mask'] },
+    { id: 'moonlit', pool: 'emoji', emoji: true, q: 'a moon that is more than half lit', nn: 'Not more than half.',
+      yes: [['🌕|Full moon', 'All of it.'], ['🌔|Waxing gibbous moon', 'Gibbous means more than half.'], ['🌖|Waning gibbous moon', 'Gibbous means more than half.'], ['🌝|Full moon with a face', 'All of it, and smiling.']],
+      no: [['🌓|First quarter moon', 'Exactly half.'], ['🌗|Last quarter moon', 'Exactly half.'], ['🌒|Waxing crescent moon', 'A sliver.'], ['🌘|Waning crescent moon', 'A sliver.'], ['🌑|New moon', 'None of it.'],
+           ['🌙|Crescent moon', 'A sliver.'], ['🌛|Crescent moon with a face', 'A sliver, with a face.'], ['🌚|New moon with a face', 'None of it.'], ['☀️|The Sun', 'Not a moon.'], ['🌍|The Earth', 'Not a moon.'],
+           ['⭐|A star', 'Not a moon.'], ['🪐|Saturn', 'Not a moon.']] },
+    // ---- drawn: slides the game draws for itself (DRAW, countRound), plus the one memory reel that is all pictures
+    { id: 'hundred', pool: 'drawn', gen: 'count', q: 'at least 100 of something', yes: [], no: [] },
+    { id: 'halffull', pool: 'drawn', gen: 'half', q: 'something more than half full', yes: [], no: [] },
+    { id: 'quarterpast', pool: 'drawn', gen: 'clock', q: 'a clock showing quarter past', yes: [], no: [] },
+    { id: 'dice7', pool: 'drawn', gen: 'dice', q: 'two dice that add up to seven', yes: [], no: [] },
+    { id: 'hexagon', pool: 'drawn', gen: 'sides', q: 'a shape with exactly six sides', yes: [], no: [] },
+    { id: 'facecard', pool: 'drawn', gen: 'card', q: 'a face card', yes: [], no: [] },
+    { id: 'oddone', pool: 'drawn', gen: 'oddone', q: 'a set with one odd one out', yes: [], no: [] },
+    { id: 'backwards', pool: 'drawn', gen: 'mirror', q: 'a letter or number that is backwards', yes: [], no: [] },
+    { id: 'morered', pool: 'drawn', gen: 'redblue', q: 'more red dots than blue', yes: [], no: [] },
+    { id: 'truesquare', pool: 'drawn', gen: 'square', q: 'a true square', yes: [], no: [] },
+    { id: 'stroop', pool: 'drawn', gen: 'stroop', q: 'a color word printed in its own color', yes: [], no: [] },
+    { id: 'blackjack', pool: 'drawn', gen: 'blackjack', q: 'two cards that make 21', yes: [], no: [] },
+    { id: 'nested', pool: 'drawn', gen: 'nest', q: 'a circle inside a square', yes: [], no: [] },
+    { id: 'tictactoe', pool: 'drawn', gen: 'ttt', q: 'three in a row at tic-tac-toe', yes: [], no: [] },
+    { id: 'mixgreen', pool: 'drawn', gen: 'mix', want: 'green', x: 'paint', q: 'two paints that mix to make green', yes: [], no: [] },
+    { id: 'mixorange', pool: 'drawn', gen: 'mix', want: 'orange', x: 'paint', q: 'two paints that mix to make orange', yes: [], no: [] },
+    { id: 'mixpurple', pool: 'drawn', gen: 'mix', want: 'purple', x: 'paint', q: 'two paints that mix to make purple', yes: [], no: [] },
+    { id: 'jackpot', pool: 'drawn', gen: 'slots', q: 'three of a kind', yes: [], no: [] },
+    { id: 'rps', pool: 'drawn', gen: 'rps', q: 'the left hand winning rock, paper, scissors', yes: [], no: [] },
+    { id: 'repeat', pool: 'drawn', gen: 'repeat', q: 'a picture you have already seen this round', yes: [], no: [] },
     { id: 'prime', pool: 'words', words: true, num: true, q: 'a prime number', yn: 'Divisible by 1 and itself, and nothing else.',
       yes: [53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149].map(String),
       no: [1, 9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 55, 57, 63, 65, 69, 75, 77, 81, 85, 87, 91, 93, 95, 99, 111, 117, 119, 121, 123, 129, 133, 141, 143, 147, 153, 161, 169, 187].map(String) }
   ];
   const factorLine = (n) => { if (n < 2) return 'A prime has exactly two divisors. 1 has one.'; for (let p = 2; p * p <= n; p++) if (n % p === 0) return n + ' = ' + p + ' × ' + (n / p) + '.'; return ''; };
-  // every entry becomes { k: key, t: what to call it, n: the line for the slip, img: is it a photo }
+  // every entry becomes { k: key, t: what to call it, n: the line for the slip, img: is it a photo, e: its emoji if it is one }
   for (const r of REELS) {
-    const norm = (e, dflt) => { const k = Array.isArray(e) ? e[0] : e; let n = Array.isArray(e) ? e[1] : '';
+    const norm = (e, dflt) => { let k = Array.isArray(e) ? e[0] : e, n = Array.isArray(e) ? e[1] : '', em = '';
       if (!n && r.num && dflt === r.nn) n = factorLine(Number(k));
-      return { k, t: r.words ? k : (NAMES[k] || k), n: n || dflt || '', img: !r.words }; };
+      if (r.emoji) { const cut = k.indexOf('|'); em = k.slice(0, cut); k = k.slice(cut + 1); }       // 'emoji|name'
+      return { k, t: (r.words || r.emoji) ? k : (NAMES[k] || k), n: n || dflt || '', img: !r.words && !r.emoji, e: em }; };
     r.yes = r.yes.map(e => norm(e, r.yn)); r.no = r.no.map(e => norm(e, r.nn));
   }
 
@@ -1288,12 +1423,13 @@ p{margin:0}
   let wrongEnds = store.get('tapwhen.wrong', 'out') === 'end';
   let mix = store.get('tapwhen.mix', 'all') === 'photos' ? 'photos' : 'all';
   let autoStart = store.get('tapwhen.autostart', true) !== false;
+  let seats = store.get('tapwhen.seats', false) === true;     // a spot each, rather than one shared button
 
   // ───────────── state ─────────────
   const state = {
     phase: 'start', round: 0, total: ROUNDS, plan: [], spent: [], players: [], pool: [], shown: {}, bad: {},
     cur: null, idx: -1, slideAt: 0, targetAt: 0, lockUntil: 0, slideTimer: 0, nextAt: 0, leadTimer: 0, leadStep: 0, nopeTimer: 0, armTimer: 0, loadToken: 0,
-    wrongs: [], rt: 0, pts: 1, quick: false, celeTimer: 0, celeSkipAt: 0,
+    wrongs: [], wrongWho: [], winner: -1, keep: [], seatHold: 0, seatTimer: 0, rt: 0, pts: 1, quick: false, celeTimer: 0, celeSkipAt: 0,
     quicks: 0, wrongTaps: 0, missed: 0,
     paused: false, pausedPhase: '', pausedAt: 0, pausedRemain: 0, pendingStart: false, quitTimer: 0
   };
@@ -1337,7 +1473,7 @@ p{margin:0}
     cur = name;
     setPair(pair);
     const inGame = name === 'round' || name === 'result';
-    $('corner').textContent = inGame ? `Round ${state.round}/${state.total}` : (name === 'end' ? 'Final' : '');
+    $('corner').textContent = name === 'round' && seats ? '' : inGame ? `Round ${state.round}/${state.total}` : (name === 'end' ? 'Final' : '');
     $('pauseBtn').hidden = !inGame;
     $('settingsBtn').hidden = name !== 'start';
     $('helpBtn').hidden = name !== 'start';
@@ -1426,7 +1562,7 @@ p{margin:0}
   let probe = null;
   function emWidth(ref, s) {
     try {
-      if (!probe) { probe = document.createElement('span'); probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-size:200px;line-height:1'; document.body.appendChild(probe); }
+      if (!probe) { probe = document.createElement('span'); probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;font-size:200px;line-height:1'; document.body.appendChild(probe); }
       const cs = getComputedStyle(ref);
       probe.style.fontFamily = cs.fontFamily; probe.style.fontWeight = cs.fontWeight; probe.style.fontStretch = cs.fontStretch;
       probe.style.letterSpacing = cs.letterSpacing; probe.style.textTransform = cs.textTransform;
@@ -1463,8 +1599,10 @@ p{margin:0}
     const span = node.firstChild, W = node.clientWidth, H = node.clientHeight;
     if (!span || !W) return;
     const text = span.textContent;
-    let em = 0.5; for (const w of text.split(/\s+/)) em = Math.max(em, emWidth(span, w));
-    let size = Math.min(node.classList.contains('num') ? H * 0.66 : H * 0.36, W * 0.84 / em);
+    const emo = node.classList.contains('emo'), n = span.children.length;
+    let em = 0.5; for (const w of emo ? [text] : text.split(/\s+/)) em = Math.max(em, emWidth(span, w));
+    if (emo && n > 1) em += (n - 1) * rowGap(n);                                   // a row of emoji stays one row, gaps and all
+    let size = Math.min(emo ? H * 0.6 : node.classList.contains('num') ? H * 0.66 : H * 0.36, W * 0.84 / em);
     span.style.fontSize = size + 'px';
     for (let i = 0; i < 14 && span.offsetHeight > H * 0.84; i++) { size *= 0.9; span.style.fontSize = size + 'px'; }
   }
@@ -1474,10 +1612,13 @@ p{margin:0}
     const w = el.clientWidth; if (!w) return;
     const base = parseFloat(getComputedStyle(el).fontSize) || 20;
     let em = 0; for (const t of el.textContent.split(/[ -]/)) em = Math.max(em, emWidth(el, t));
-    if (em * base > w) el.style.fontSize = Math.max(base * 0.6, Math.floor(w / em * 10) / 10) + 'px';
+    let size = em * base > w ? Math.max(base * 0.6, Math.floor(w / em * 10) / 10) : base;
+    if (size !== base) el.style.fontSize = size + 'px';
+    // a very long title on a narrow phone: a little smaller, rather than a fifth line
+    for (let i = 0; i < 6 && size > base * 0.72 && el.getBoundingClientRect().height > 4.4 * parseFloat(getComputedStyle(el).lineHeight); i++) { size *= 0.94; el.style.fontSize = size.toFixed(1) + 'px'; }
   }
   function refit() {
-    measure(); fitMark(); fitResName();
+    measure(); fitMark(); fitResName(); fitResEmoji(); placePads();
     const c = document.querySelector('#slide .card'); if (c) fitCard(c);
     const w = $('win'); if (w && w.clientHeight) $('leadNum').style.fontSize = Math.round(w.clientHeight * 0.6) + 'px';
   }
@@ -1514,6 +1655,262 @@ p{margin:0}
   // The memory reels have no fixed slides. Each round is made up on the spot, and the right slide is right
   // only because of what came before it, so it is never the first one up.
   const ABC = 'Acorn Anchor Apple Arrow Badge Bagel Banjo Basket Beach Bottle Bridge Bubble Cabin Camel Candle Carrot Castle Cherry Cloud Comet Cookie Dagger Daisy Desert Dolphin Donkey Dragon Eagle Elbow Engine Fabric Falcon Feather Fiddle Forest Fossil Garden Garlic Ghost Giraffe Goblin Guitar Hammer Harbor Helmet Honey Hornet Igloo Island Ivory Jacket Jaguar Jelly Jungle Kettle Kitten Ladder Lantern Lemon Lizard Magnet Maple Marble Meadow Mitten Napkin Needle Noodle Oboe Ocean Olive Orchid Otter Paddle Parrot Pebble Pencil Pickle Pillow Quarry Quiver Rabbit Radish Ribbon Rocket Saddle Sailor Salmon Shadow Spider Table Thimble Ticket Tiger Tunnel Turtle Umbrella Uncle Valley Velvet Violin Wagon Walnut Whistle Window Yacht Yogurt Zebra Zipper'.split(' ');
+  // ───────────── drawn reels: slides the game draws for itself, so there is nothing to load and nothing to know ─────────────
+  // Each maker returns one slide, right (hit) or wrong: what to call it, a line for the slip, and the drawing (or, for two of them, a row of emoji).
+  const SVG = (bg, inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><rect width="900" height="600" fill="${bg}"/>${inner}</svg>`;
+  const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const rpick = (list) => list[Math.floor(Math.random() * list.length)];
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const INKS = ['#d8402e', '#2f6fd0', '#2f9a55', '#e9a21b', '#7a4cc2', '#1f9c9c', '#e06a9a'];
+  const INK = '#221c17', PAPER = '#f6efde';
+  const SUITS = {
+    hearts: ['#d8402e', 'M0 34 C-46 -4 -24 -40 0 -16 C24 -40 46 -4 0 34Z'],
+    diamonds: ['#d8402e', 'M0 -40 L28 0 L0 40 L-28 0Z'],
+    spades: [INK, 'M0 -38 C44 0 24 36 0 14 C-24 36 -44 0 0 -38Z M-3 10 L-9 38 H9 L3 10Z'],
+    clubs: [INK, 'M-3 4 L-9 38 H9 L3 4Z M0 -36 a17 17 0 1 0 .1 0Z M-19 -8 a17 17 0 1 0 .1 0Z M19 -8 a17 17 0 1 0 .1 0Z']
+  };
+  const PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
+                 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+  const CARD_SPOTS = {
+    2: [[0, -110], [0, 110]], 3: [[0, -110], [0, 0], [0, 110]], 4: [[-62, -110], [62, -110], [-62, 110], [62, 110]], 5: [[-62, -110], [62, -110], [0, 0], [-62, 110], [62, 110]],
+    6: [[-62, -110], [62, -110], [-62, 0], [62, 0], [-62, 110], [62, 110]], 7: [[-62, -110], [62, -110], [0, -55], [-62, 0], [62, 0], [-62, 110], [62, 110]],
+    8: [[-62, -110], [62, -110], [0, -55], [-62, 0], [62, 0], [0, 55], [-62, 110], [62, 110]],
+    9: [[-62, -120], [62, -120], [-62, -40], [62, -40], [0, 0], [-62, 40], [62, 40], [-62, 120], [62, 120]],
+    10: [[-62, -120], [62, -120], [0, -80], [-62, -40], [62, -40], [-62, 40], [62, 40], [0, 80], [-62, 120], [62, 120]]
+  };
+  // one playing card: a rank, a suit, where it lies, how far it is turned and how big it is
+  const playingCard = (rank, suit, cx, cy, rot, sc) => {
+    const col = SUITS[suit][0], path = SUITS[suit][1];
+    const pip = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="${path}" fill="${col}"/>`;
+    const serif = `font-family="Georgia,'Times New Roman',serif" font-weight="700" text-anchor="middle" fill="${col}"`;
+    const idx = (x, y, flip) => `<g transform="translate(${x} ${y})${flip ? ' rotate(180)' : ''}"><text y="0" font-size="60" ${serif}>${rank}</text>${pip(0, 36, .5)}</g>`;
+    const mid = rank === 'A' ? pip(0, 0, 2.6)
+      : CARD_SPOTS[rank] ? CARD_SPOTS[rank].map(([x, y]) => pip(x, y, .82)).join('')
+      : `<path d="M-70 -128 L-70 -186 L-35 -156 L0 -198 L35 -156 L70 -186 L70 -128Z" fill="#e9a21b" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><text y="92" font-size="250" ${serif}>${rank}</text>${pip(0, 150, .8)}`;
+    return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})"><rect x="-165" y="-235" width="330" height="470" rx="26" fill="#fffdf6" stroke="${INK}" stroke-width="7"/>${idx(-124, -166)}${idx(124, 166, true)}${mid}</g>`;
+  };
+  const HUES = [['Red', '#e23a3a'], ['Blue', '#4c8dea'], ['Green', '#3cae62'], ['Yellow', '#f2c230'], ['Purple', '#a274e6'], ['Orange', '#f28a2c'], ['Pink', '#f27ab2'], ['White', '#fbf3e1']];
+  const SLOTS = [['🍒', 'cherries'], ['🍋', 'lemons'], ['🔔', 'bells'], ['⭐', 'stars'], ['🍀', 'clovers'], ['💎', 'diamonds'], ['🍇', 'grapes'], ['🍉', 'melons'], ['🍊', 'oranges']];
+  const DRAW = {
+    // a pie, a glass or a bar, filled some of the way
+    half(hit) {
+      const p = (hit ? rint(58, 92) : rint(8, 42)) / 100, c = rpick(INKS), kind = rpick(['pie', 'glass', 'bar']);
+      let g;
+      if (kind === 'pie') {
+        const a = p * 2 * Math.PI, x = 450 + 215 * Math.sin(a), y = 300 - 215 * Math.cos(a);
+        g = `<circle cx="450" cy="300" r="215" fill="#e7dcc3"/><path d="M450 300 L450 85 A215 215 0 ${p > .5 ? 1 : 0} 1 ${r1(x)} ${r1(y)} Z" fill="${c}"/><circle cx="450" cy="300" r="215" fill="none" stroke="${INK}" stroke-width="10"/>`;
+      } else if (kind === 'glass') {
+        const h = 400 * p;
+        g = `<rect x="330" y="${r1(500 - h)}" width="240" height="${r1(h)}" fill="${c}"/><path d="M322 92 V508 H578 V92" fill="none" stroke="${INK}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>`;
+      } else {
+        g = `<rect x="110" y="240" width="680" height="120" fill="#e7dcc3"/><rect x="110" y="240" width="${r1(680 * p)}" height="120" fill="${c}"/><rect x="110" y="240" width="680" height="120" fill="none" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>`;
+      }
+      return { t: Math.round(p * 100) + '% full', n: hit ? 'More than half.' : 'Less than half.', svg: SVG(PAPER, g) };
+    },
+    // a clock face with no numbers on it
+    clock(hit) {
+      const h = rint(1, 12), m = hit ? 15 : rpick([45, 45, 45, 0, 30, 20, 10, 50, 40, 5, 55, 25, 35]);
+      const hand = (deg, len, w) => { const a = deg * Math.PI / 180; return `<path d="M450 300 L${r1(450 + len * Math.sin(a))} ${r1(300 - len * Math.cos(a))}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/>`; };
+      let ticks = '';
+      for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6, r0 = i % 3 ? 206 : 188;
+        ticks += `<path d="M${r1(450 + r0 * Math.sin(a))} ${r1(300 - r0 * Math.cos(a))} L${r1(450 + 228 * Math.sin(a))} ${r1(300 - 228 * Math.cos(a))}" stroke="${INK}" stroke-width="${i % 3 ? 6 : 13}" stroke-linecap="round"/>`;
+      }
+      const g = `<circle cx="450" cy="300" r="252" fill="#fbf3e1" stroke="${INK}" stroke-width="14"/>${ticks}${hand(((h % 12) + m / 60) * 30, 128, 20)}${hand(m * 6, 196, 12)}<circle cx="450" cy="300" r="14" fill="#e1261c"/>`;
+      return { t: h + ':' + String(m).padStart(2, '0'), n: hit ? 'Quarter past.' : m === 45 ? 'Quarter to, not quarter past.' : 'Not quarter past.', svg: SVG('#2a4a5e', g) };
+    },
+    // two dice
+    dice(hit) {
+      let a = rint(1, 6), b = 7 - a;
+      if (!hit) {
+        if (Math.random() < .45) b = rpick([6 - a, 8 - a].filter(v => v >= 1 && v <= 6));     // a near miss: six or eight
+        else do { a = rint(1, 6); b = rint(1, 6); } while (a + b === 7);
+      }
+      const die = (n, cx, rot) => `<g transform="translate(${cx} 300) rotate(${rot})"><rect x="-125" y="-125" width="250" height="250" rx="40" fill="#fbf3e1" stroke="${INK}" stroke-width="10"/>${PIPS[n].map(([x, y]) => `<circle cx="${x * 68}" cy="${y * 68}" r="25" fill="${INK}"/>`).join('')}</g>`;
+      return { t: a + ' and ' + b, n: 'That makes ' + (a + b) + '.', svg: SVG('#2f6d4f', die(a, 290, rint(-9, 9)) + die(b, 610, rint(-9, 9))) };
+    },
+    // one flat shape
+    sides(hit) {
+      const NAME = { 3: 'A triangle', 4: 'A square', 5: 'A pentagon', 6: 'A hexagon', 7: 'A heptagon', 8: 'An octagon', 12: 'A six-pointed star' };
+      const n = hit ? 6 : rpick([5, 5, 5, 7, 7, 7, 8, 8, 4, 3, 12]), rot = Math.random() * Math.PI * 2, pts = [];
+      for (let i = 0; i < n; i++) {
+        const a = rot + i * 2 * Math.PI / n, r = n === 12 && i % 2 ? 130 : 225;
+        pts.push(r1(450 + r * Math.sin(a)) + ',' + r1(300 - r * Math.cos(a)));
+      }
+      return { t: NAME[n], n: n === 12 ? 'Six points, but twelve sides.' : hit ? 'Six sides.' : n + ' sides.',
+               svg: SVG(PAPER, `<polygon points="${pts.join(' ')}" fill="${rpick(INKS)}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>`) };
+    },
+    // one playing card
+    card(hit) {
+      const WORD = { A: 'Ace', J: 'Jack', Q: 'Queen', K: 'King' };
+      const rank = hit ? rpick(['J', 'Q', 'K']) : rpick(['A', 'A', 'A', '10', '10', '9', '8', '7', '6', '5', '4', '3', '2']), suit = rpick(Object.keys(SUITS));
+      return { t: (WORD[rank] || rank) + ' of ' + suit, n: hit ? 'A face card.' : rank === 'A' ? 'An ace. No face on it.' : 'A number card.',
+               svg: SVG('#2f6d4f', playingCard(rank, suit, 450, 300, rint(-6, 6), 1)) };
+    },
+    // fifteen of the same thing, and perhaps one that is not
+    oddone(hit) {
+      const cols = 5, rows = 3, at = rint(0, cols * rows - 1), kind = rpick(['arrows', 'faces', 'letters', 'letters']);
+      const cell = (i) => [90 + (i % cols) * 180, 100 + Math.floor(i / cols) * 200];
+      const where = ['Top', 'Middle', 'Bottom'][Math.floor(at / cols)] + ' row, ' + ['first', 'second', 'third', 'fourth', 'fifth'][at % cols] + ' along.';
+      let g = '', t, bg = PAPER;
+      const each = (fn) => { for (let i = 0; i < cols * rows; i++) { const [x, y] = cell(i); g += fn(x, y, hit && i === at); } };
+      if (kind === 'arrows') {
+        const c = rpick(INKS), base = rpick([0, 90, 180, 270]), off = rpick([90, 180, 270]);
+        each((x, y, odd) => `<path transform="translate(${x} ${y}) rotate(${base + (odd ? off : 0)}) scale(1.3)" d="M0 -50 L38 -6 H14 V48 H-14 V-6 H-38Z" fill="${c}"/>`);
+        t = hit ? 'One arrow points another way' : 'Arrows, all pointing the same way';
+      } else if (kind === 'faces') {
+        each((x, y, odd) => `<g transform="translate(${x} ${y}) scale(1.25)"><circle r="54" fill="#f4c531" stroke="${INK}" stroke-width="6"/><circle cx="-19" cy="-15" r="7.5" fill="${INK}"/><circle cx="19" cy="-15" r="7.5" fill="${INK}"/><path d="${odd ? 'M-25 28 Q0 4 25 28' : 'M-25 12 Q0 38 25 12'}" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/></g>`);
+        t = hit ? 'One face is frowning' : 'Faces, all smiling'; bg = '#2a4a5e';
+      } else {
+        const pair = rpick([['O', 'Q'], ['E', 'F'], ['M', 'N'], ['P', 'R'], ['6', '9'], ['b', 'd'], ['C', 'G'], ['U', 'V'], ['5', 'S'], ['8', 'B']]);
+        const base = pair[rint(0, 1)], other = base === pair[0] ? pair[1] : pair[0];
+        each((x, y, odd) => `<text x="${x}" y="${y + 47}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="132" fill="${INK}">${odd ? other : base}</text>`);
+        t = hit ? 'One ' + other + ' among the ' + base + 's' : 'All ' + base + 's';
+      }
+      return { t, n: hit ? where : 'Every one matches.', svg: SVG(bg, g) };
+    },
+    // one big letter or digit, perhaps flipped
+    mirror(hit) {
+      const ch = rpick((hit ? 'BCDEFGJKLNPQRSZ2345679' : 'BCDEFGJKLNPQRSZ2345679AHMTUVWXY8').split(''));
+      const g = `<text transform="translate(450 300)${hit ? ' scale(-1 1)' : ''}" y="152" text-anchor="middle" font-family="'Arial Black',Arial,Helvetica,sans-serif" font-weight="900" font-size="430" fill="${rpick(INKS)}">${ch}</text>`;
+      return { t: hit ? 'A backwards ' + ch : 'An ordinary ' + ch, n: hit ? 'Flipped left to right.' : 'The right way round.', svg: SVG(PAPER, g) };
+    },
+    // red dots and blue dots
+    redblue(hit) {
+      const n = rint(28, 56), red = Math.round(n * (hit ? rint(60, 76) : rint(24, 40)) / 100), r = 30, pts = [];
+      for (let i = 0; i < n; i++) {
+        let x = 0, y = 0;
+        for (let t = 0; t < 200; t++) {
+          x = r + 6 + Math.random() * (888 - 2 * r); y = r + 6 + Math.random() * (588 - 2 * r);
+          if (!pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 2 * r + 4)) break;
+        }
+        pts.push([x, y]);
+      }
+      const isRed = shuffle(pts.map((p, i) => i < red));
+      const g = pts.map((p, i) => `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${r}" fill="${isRed[i] ? '#d8402e' : '#2f6fd0'}"/>`).join('');
+      return { t: red + ' red, ' + (n - red) + ' blue', n: hit ? 'More red.' : 'More blue.', svg: SVG(PAPER, g) };
+    },
+    // a four-sided shape that may or may not be square
+    square(hit) {
+      const c = rpick(INKS), look = `fill="${c}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"`;
+      const kind = hit ? (Math.random() < .3 ? 'tilt' : 'square') : (Math.random() < .18 ? 'diamond' : 'rect');
+      if (kind === 'square' || kind === 'tilt') {
+        const s = kind === 'tilt' ? rint(220, 310) : rint(240, 400);
+        return { t: kind === 'tilt' ? 'A square, standing on a corner' : 'A square', n: 'Four equal sides and four right angles.',
+                 svg: SVG(PAPER, `<rect x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" transform="translate(450 300)${kind === 'tilt' ? ' rotate(45)' : ''}" ${look}/>`) };
+      }
+      if (kind === 'diamond') {
+        const a = rint(130, 160), b = Math.round(a * rint(140, 175) / 100), wide = Math.random() < .5, hx = wide ? b : a, hy = wide ? a : b;
+        return { t: 'A diamond', n: 'Four equal sides, but the corners are not right angles.',
+                 svg: SVG(PAPER, `<polygon points="${450 - hx},300 450,${300 - hy} ${450 + hx},300 450,${300 + hy}" ${look}/>`) };
+      }
+      const ratio = rint(125, 170) / 100, short = rint(200, 290), long = Math.round(short * ratio), wide = Math.random() < .5, w = wide ? long : short, h = wide ? short : long;
+      return { t: wide ? 'A wide rectangle' : 'A tall rectangle', n: Math.round((ratio - 1) * 100) + '% ' + (wide ? 'wider than it is tall.' : 'taller than it is wide.'),
+               svg: SVG(PAPER, `<rect x="${450 - w / 2}" y="${300 - h / 2}" width="${w}" height="${h}" ${look}/>`) };
+    },
+    // a color word, and the ink it is printed in
+    stroop(hit) {
+      const w = rint(0, HUES.length - 1); let ink = w;
+      if (!hit) do { ink = rint(0, HUES.length - 1); } while (ink === w);
+      const word = HUES[w][0], g = `<text x="450" y="358" text-anchor="middle" font-family="'Arial Black',Arial,Helvetica,sans-serif" font-weight="900" font-size="158" fill="${HUES[ink][1]}">${word.toUpperCase()}</text>`;
+      return { t: word + ' in ' + HUES[ink][0].toLowerCase(), n: hit ? 'The word and the ink agree.' : 'The word says ' + word.toLowerCase() + '. The ink is ' + HUES[ink][0].toLowerCase() + '.', svg: SVG('#221c17', g) };
+    },
+    // two cards, and what they add up to at blackjack
+    blackjack(hit) {
+      const TENS = ['10', 'J', 'Q', 'K'], ALL = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+      const NAME = { A: 'ace', J: 'jack', Q: 'queen', K: 'king' }, val = (r) => r === 'A' ? 11 : TENS.includes(r) ? 10 : Number(r);
+      const total = (a, b) => a === 'A' && b === 'A' ? 12 : val(a) + val(b);
+      let a, b;
+      if (hit) { a = 'A'; b = rpick(TENS); }
+      else if (Math.random() < .45) { [a, b] = rpick([['K', 'Q'], ['10', 'J'], ['A', '9'], ['Q', '10'], ['A', '8'], ['K', 'J'], ['A', 'A'], ['9', 'A'], ['K', '10']]); }   // twenty, or an ace that falls short
+      else do { a = rpick(ALL); b = rpick(ALL); } while (total(a, b) === 21);
+      if (Math.random() < .5) [a, b] = [b, a];
+      const suits = shuffle(Object.keys(SUITS)), name = (r) => NAME[r] || r, t = name(a) + ' and ' + name(b);
+      const g = playingCard(a, suits[0], 305, 300, rint(-7, -2), .84) + playingCard(b, suits[1], 595, 300, rint(2, 7), .84);
+      return { t: t[0].toUpperCase() + t.slice(1), n: hit ? 'Blackjack: that makes 21.' : 'That makes ' + total(a, b) + '.', svg: SVG('#2f6d4f', g) };
+    },
+    // one shape inside another
+    nest(hit) {
+      let [out, inn] = hit ? ['square', 'circle'] : rpick([['circle', 'square'], ['circle', 'square'], ['circle', 'square'], ['square', 'square'], ['circle', 'circle'], ['square', 'triangle'], ['triangle', 'circle'],
+                                                           ['triangle', 'square'], ['circle', 'triangle'], ['triangle', 'triangle']]);
+      const [c1, c2] = shuffle(INKS.slice()), cy = out === 'triangle' ? 363 : 300;
+      const shape = (kind, cx, y, size, fill) => {
+        const look = `fill="${fill}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"`;
+        if (kind === 'circle') return `<circle cx="${cx}" cy="${y}" r="${size}" ${look}/>`;
+        if (kind === 'square') return `<rect x="${cx - size}" y="${y - size}" width="${2 * size}" height="${2 * size}" ${look}/>`;
+        return `<polygon points="${cx},${r1(y - size * 1.33)} ${r1(cx - size * 1.155)},${r1(y + size * .667)} ${r1(cx + size * 1.155)},${r1(y + size * .667)}" ${look}/>`;      // size is the inner radius times 1.5
+      };
+      const big = { circle: 232, square: 222, triangle: 243 }[out], small = out === 'triangle' ? { circle: 100, square: 84, triangle: 84 }[inn] : { circle: 112, square: 98, triangle: 96 }[inn];
+      const t = (inn === 'triangle' ? 'A triangle' : inn === 'circle' ? 'A circle' : 'A square') + ' inside a ' + out;
+      return { t, n: hit ? 'Circle inside, square outside.' : out === 'circle' && inn === 'square' ? 'The other way round.' : 'Not a circle inside a square.',
+               svg: SVG(PAPER, shape(out, 450, cy, big, c1) + shape(inn, 450, cy, small, c2)) };
+    },
+    // a game of tic-tac-toe, stopped somewhere
+    ttt(hit) {
+      const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+      const WHERE = ['Along the top.', 'Across the middle.', 'Along the bottom.', 'Down the left.', 'Down the middle.', 'Down the right.', 'Corner to corner.', 'Corner to corner.'];
+      let cells, wins;
+      for (let t = 0; t < 500; t++) {
+        const nx = rint(3, 4), no = rint(3, 4);
+        cells = shuffle(Array.from({ length: 9 }, (v, i) => i < nx ? 'X' : i < nx + no ? 'O' : ''));
+        wins = LINES.map((l, i) => cells[l[0]] && cells[l[0]] === cells[l[1]] && cells[l[1]] === cells[l[2]] ? i : -1).filter(i => i >= 0);
+        if (hit ? wins.length === 1 : wins.length === 0) break;
+      }
+      if (hit ? wins.length !== 1 : wins.length !== 0) { cells = hit ? ['X', 'X', 'X', 'O', 'O', '', '', 'O', ''] : ['X', 'O', 'X', 'X', 'O', 'O', 'O', 'X', '']; wins = hit ? [0] : []; }   // should never be needed
+      let g = `<path d="M370 70V530M530 70V530M220 220H680M220 380H680" stroke="${INK}" stroke-width="14" stroke-linecap="round" fill="none"/>`;
+      cells.forEach((c, i) => {
+        const x = 290 + (i % 3) * 160, y = 140 + Math.floor(i / 3) * 160;
+        if (c === 'X') g += `<path d="M${x - 44} ${y - 44}L${x + 44} ${y + 44}M${x + 44} ${y - 44}L${x - 44} ${y + 44}" stroke="#d8402e" stroke-width="22" stroke-linecap="round" fill="none"/>`;
+        if (c === 'O') g += `<circle cx="${x}" cy="${y}" r="46" stroke="#2f6fd0" stroke-width="20" fill="none"/>`;
+      });
+      const who = hit ? cells[LINES[wins[0]][0]] : '';
+      return { t: hit ? 'Three ' + who + 's in a row' : 'No three in a row', n: hit ? WHERE[wins[0]] : 'Nobody has a line.', svg: SVG(PAPER, g) };
+    },
+    // two blobs of paint, and what they would make stirred together
+    mix(hit, reel) {
+      const PAINT = { red: '#d8402e', blue: '#2f6fd0', yellow: '#f2c230', white: '#fbf3e1', black: '#26201b' };
+      const MAKES = { 'blue yellow': 'green', 'red yellow': 'orange', 'blue red': 'purple', 'red white': 'pink', 'black white': 'gray', 'blue white': 'light blue', 'white yellow': 'pale yellow',
+                      'black red': 'dark red', 'black blue': 'navy' };                       // black and yellow is left out: it makes an olive that some would call green
+      const want = reel.want, pairs = Object.keys(MAKES);
+      let pair = hit ? pairs.find(p => MAKES[p] === want) : rpick(pairs.filter(p => MAKES[p] !== want));
+      let [a, b] = pair.split(' '); if (Math.random() < .5) [a, b] = [b, a];
+      const blob = (cx, col) => {                          // a round blob with a wobble to its edge
+        const pts = [], n = 10, turn = Math.random() * 6.28;
+        for (let i = 0; i < n; i++) { const an = turn + i * 2 * Math.PI / n, r = 140 + rint(-12, 12); pts.push([cx + r * Math.cos(an), 300 + r * Math.sin(an)]); }
+        let d = ''; for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2; d += (i ? '' : `M${r1((pts[n - 1][0] + p[0]) / 2)} ${r1((pts[n - 1][1] + p[1]) / 2)}`) + `Q${r1(p[0])} ${r1(p[1])} ${r1(mx)} ${r1(my)}`; }
+        return `<path d="${d}Z" fill="${col}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`;
+      };
+      const g = blob(255, PAINT[a]) + blob(645, PAINT[b]) + `<path d="M450 270V330M420 300H480" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>`;
+      return { t: a[0].toUpperCase() + a.slice(1) + ' and ' + b, n: 'They make ' + MAKES[pair] + '.', svg: SVG('#cfc6b4', g) };
+    },
+    // a fruit machine: three reels
+    slots(hit) {
+      const [a, b, c] = shuffle(SLOTS.slice());
+      let row, t, n;
+      if (hit) { row = [a, a, a]; t = 'Three ' + a[1]; n = 'Three of a kind.'; }
+      else if (Math.random() < .62) { row = shuffle([a, a, b]); t = 'Only two ' + a[1]; n = 'Two of a kind. One short.'; }
+      else { row = [a, b, c]; t = 'Three different'; n = 'No two alike.'; }
+      return { t, n, e: row.map(s => s[0]).join(' ') };
+    },
+    // rock, paper, scissors: a hand each
+    rps(hit) {
+      const HAND = [['✊', 'Rock'], ['✋', 'Paper'], ['✌️', 'Scissors']], RULE = ['Rock blunts scissors.', 'Paper wraps rock.', 'Scissors cut paper.'];   // each beats the one before it
+      const l = rint(0, 2), r = hit ? (l + 2) % 3 : Math.random() < .35 ? l : (l + 1) % 3;       // a wrong one is a tie about a third of the time, a loss the rest
+      return { t: HAND[l][1] + ' against ' + HAND[r][1].toLowerCase(), n: l === r ? 'A tie.' : hit ? RULE[l] : RULE[r] + ' The right hand wins.', e: HAND[l][0] + ' ' + HAND[r][0] };
+    }
+  };
+  function drawnRound(reel) {
+    const interval = PACES[pace], maxK = Math.floor(MAX_WAIT / interval);
+    const k = Math.floor(Math.random() * (maxK + 1));
+    const make = DRAW[reel.gen], seq = [], seen = new Set();
+    for (let i = 0; i < k + 2; i++) {
+      let s;
+      for (let t = 0; t < 12; t++) { s = make(i === k, reel); if (!seen.has(s.t)) break; }      // try not to show the very same thing twice
+      seen.add(s.t);
+      seq.push({ k: reel.id + '-' + i, t: s.t, n: s.n, img: false, svg: s.svg, e: s.e, ok: i === k });
+    }
+    return { reel, interval, k, target: seq[k], seq };
+  }
   // The counting reel draws its own slides: one kind of thing, scattered, and the question is only how many.
   // Sizes vary from slide to slide, so a full-looking frame is not always a hundred.
   const THINGS = [
@@ -1521,7 +1918,7 @@ p{margin:0}
     { name: 'marbles', bg: '#2f5d47', cols: ['#e9e4d4', '#d94d3a', '#3d7fd6', '#f0b62b', '#7fd1c4', '#b87fe0'], draw: (r, c) => `<circle r="${r * .8}" fill="${c}"/><circle cx="${-r * .28}" cy="${-r * .28}" r="${r * .2}" fill="#fff" opacity=".6"/>` },
     { name: 'fish', bg: '#1f5f86', cols: ['#f28a2e', '#f6c544', '#e86a5c', '#9fd6e8', '#c9d2d6'], draw: (r, c) => `<path d="M${r * .7} 0 L${r * 1.15} ${-r * .45} L${r * 1.15} ${r * .45} Z" fill="${c}"/><ellipse rx="${r * .8}" ry="${r * .45}" fill="${c}"/><circle cx="${-r * .45}" cy="${-r * .1}" r="${r * .09}" fill="#111"/>`, flat: true },
     { name: 'sheep', bg: '#7fae58', cols: ['#fbf7ee'], draw: (r, c) => `<path d="M${-r * .35} ${r * .3} v${r * .5} M${r * .3} ${r * .3} v${r * .5}" stroke="#2a241f" stroke-width="${r * .14}"/><circle cx="${-r * .35}" r="${r * .42}" fill="${c}"/><circle cx="${r * .3}" r="${r * .42}" fill="${c}"/><circle cy="${-r * .28}" r="${r * .45}" fill="${c}"/><circle cy="${r * .2}" r="${r * .42}" fill="${c}"/><ellipse cx="${-r * .78}" cy="${-r * .05}" rx="${r * .26}" ry="${r * .2}" fill="#2a241f"/>`, flat: true },
-    { name: 'ladybirds', bg: '#b9d48a', cols: ['#d8301f'], draw: (r, c) => `<circle cx="${-r * .62}" r="${r * .3}" fill="#151210"/><circle r="${r * .62}" fill="${c}"/><path d="M${-r * .62} 0 H${r * .62}" stroke="#151210" stroke-width="${r * .08}"/><circle cx="${-r * .15}" cy="${-r * .28}" r="${r * .11}" fill="#151210"/><circle cx="${r * .25}" cy="${-r * .3}" r="${r * .11}" fill="#151210"/><circle cx="${-r * .1}" cy="${r * .3}" r="${r * .11}" fill="#151210"/><circle cx="${r * .3}" cy="${r * .28}" r="${r * .11}" fill="#151210"/>` },
+    { name: 'ladybugs', bg: '#b9d48a', cols: ['#d8301f'], draw: (r, c) => `<circle cx="${-r * .62}" r="${r * .3}" fill="#151210"/><circle r="${r * .62}" fill="${c}"/><path d="M${-r * .62} 0 H${r * .62}" stroke="#151210" stroke-width="${r * .08}"/><circle cx="${-r * .15}" cy="${-r * .28}" r="${r * .11}" fill="#151210"/><circle cx="${r * .25}" cy="${-r * .3}" r="${r * .11}" fill="#151210"/><circle cx="${-r * .1}" cy="${r * .3}" r="${r * .11}" fill="#151210"/><circle cx="${r * .3}" cy="${r * .28}" r="${r * .11}" fill="#151210"/>` },
     { name: 'stars', bg: '#131a33', cols: ['#f7e08a', '#fff4c9', '#f4c95d'], draw: (r, c) => `<path d="M0 ${-r * .9} L${r * .26} ${-r * .3} L${r * .88} ${-r * .28} L${r * .4} ${r * .14} L${r * .55} ${r * .78} L0 ${r * .42} L${-r * .55} ${r * .78} L${-r * .4} ${r * .14} L${-r * .88} ${-r * .28} L${-r * .26} ${-r * .3} Z" fill="${c}"/>` },
     { name: 'penguins', bg: '#dfeef5', cols: ['#20242b'], draw: (r, c) => `<ellipse rx="${r * .5}" ry="${r * .85}" fill="${c}"/><ellipse cy="${r * .15}" rx="${r * .3}" ry="${r * .6}" fill="#fff"/><path d="M${-r * .1} ${-r * .5} L${r * .1} ${-r * .5} L0 ${-r * .32} Z" fill="#f08a1d"/>`, flat: true }
   ];
@@ -1552,12 +1949,13 @@ p{margin:0}
     for (let i = 0; i < k + 2; i++) {
       const thing = things[i % things.length], hit = i === k;
       const n = hit ? 115 + Math.floor(Math.random() * 100) : 12 + Math.floor(Math.random() * 72);
-      seq.push({ k: 'count-' + i, t: n + ' ' + thing.name, n: hit ? 'Comfortably over a hundred.' : 'Not a hundred.', img: false, svg: scatter(thing, n) });
+      seq.push({ k: 'count-' + i, t: n + ' ' + thing.name, n: hit ? 'Comfortably over a hundred.' : 'Not a hundred.', img: false, svg: scatter(thing, n), ok: hit });
     }
     return { reel, interval, k, target: seq[k], seq };
   }
   function genRound(reel) {
     if (reel.gen === 'count') return countRound(reel);
+    if (DRAW[reel.gen]) return drawnRound(reel);
     const interval = PACES[pace];
     const maxK = Math.max(2, Math.floor(MAX_WAIT / interval));
     const k = 2 + Math.floor(Math.random() * (maxK - 1));          // two to maxK slides before the one to tap
@@ -1630,7 +2028,7 @@ p{margin:0}
   }
   function warmNext() {                                   // while people argue over the last round, fetch a likely next one
     const next = reelById(state.plan[state.round]);
-    if (next && !next.words && !next.gen) { try { buildRound(next).seq.forEach(s => loadOne(s.k)); } catch (e) { /* fine */ } }
+    if (next && !next.words && !next.gen) { try { buildRound(next).seq.forEach(s => { if (s.img) loadOne(s.k); }); } catch (e) { /* fine */ } }
   }
 
   // ───────────── game flow ─────────────
@@ -1638,13 +2036,22 @@ p{margin:0}
     state.shown = {}; state.spent = [];
     state.plan = pickPlan();
     state.total = state.plan.length;
-    state.round = 0; state.players = []; state.pool = shuffle(EMOJI); state.quicks = 0; state.wrongTaps = 0; state.missed = 0;
+    state.round = 0; state.quicks = 0; state.wrongTaps = 0; state.missed = 0;
     sound.unlock();
+    if (seats) {                                       // the spots from the last game stay where they are, with the scores wiped
+      state.players = state.players.filter(p => p.hx != null).map(p => ({ e: p.e, score: 0, hx: p.hx, hy: p.hy, fx: p.fx, fy: p.fy, lockUntil: 0 }));
+      state.pool = shuffle(EMOJI).filter(e => !state.players.some(p => p.e === e));
+      renderScores();
+      openSeats();
+      return;
+    }
+    state.players = []; state.pool = shuffle(EMOJI);
     renderScores();
     startRound();
   }
 
   function startRound() {
+    if (seats && !state.players.some(p => p.hx != null)) { openSeats(); return; }   // a spot each, and nobody has one yet
     state.round++;
     setRound(reelById(state.plan[state.round - 1]), 0);
     show('round', roundPair());
@@ -1653,13 +2060,17 @@ p{margin:0}
   function setRound(reel, tries) {
     stopReel();
     state.cur = buildRound(reel);
-    state.wrongs = []; state.idx = -1; state.targetAt = 0;
+    state.wrongs = []; state.wrongWho = []; state.winner = -1; state.idx = -1; state.targetAt = 0;
+    for (const p of state.players) p.lockUntil = 0;
+    $('askEyebrow').textContent = 'Tap when you see';
+    $('seatStart').hidden = true;
     $('qText').textContent = reel.q;
     $('slide').replaceChildren();
-    $('slideNo').textContent = 'Reel ' + String(state.round).padStart(2, '0');
+    $('slideNo').textContent = seats ? `Round ${state.round}/${state.total}` : 'Reel ' + String(state.round).padStart(2, '0');
     $('legend').textContent = '';
     $('giveUp').hidden = true; disarmGiveUp();
     $('skipBtn').hidden = !spare().length;
+    if (seats) requestAnimationFrame(placePads);         // the question may have moved the viewer: keep the spots clear of it
     const lead = $('leader'); lead.hidden = false; lead.className = 'leader wait'; $('leadNum').textContent = 'Loading';
     state.phase = 'loading';
     const token = ++state.loadToken;
@@ -1676,7 +2087,7 @@ p{margin:0}
   }
   function armRound() {
     if (autoStart) startLeader();
-    else { state.phase = 'ready'; $('leadNum').textContent = 'Ready'; $('legend').textContent = 'Start'; }
+    else { state.phase = 'ready'; $('leadNum').textContent = seats ? 'Tap any spot to start' : 'Ready'; $('legend').textContent = 'Start'; }
   }
   function startLeader() {
     state.phase = 'leader'; state.leadStep = 3;
@@ -1697,7 +2108,7 @@ p{margin:0}
   function startSlides() {
     state.phase = 'slides'; state.idx = -1;
     state.lockUntil = performance.now() + START_LOCK_MS;
-    $('giveUp').hidden = false;
+    $('giveUp').hidden = seats;                          // with a spot each nobody is ever out for good
     advance();
   }
   function schedule(ms, fn) { clearTimeout(state.slideTimer); state.nextAt = performance.now() + ms; state.slideFn = fn; state.slideTimer = setTimeout(fn, ms); }
@@ -1708,11 +2119,13 @@ p{margin:0}
     if (!s) { node = makeCard('End of reel', 'end'); }
     else if (s.img) node = cache.get(s.k).img;
     else if (s.svg) { node = document.createElement('div'); node.className = 'draw'; node.innerHTML = s.svg; }
+    else if (s.e) node = makeCard(s.e, 'emo');
     else node = makeCard(s.t, r.reel.num ? 'num' : '');
     $('slide').replaceChildren(node);
     if (node.classList.contains('card')) fitCard(node);
     if (!reduceMotion) { node.classList.remove('clack'); void node.offsetWidth; node.classList.add('clack'); }
     $('slideNo').textContent = 'No. ' + String(i + 1).padStart(2, '0');
+    if (seats) $('nope').classList.remove('show');           // a wrong tap's tape belongs to the slide it was made on
     sound.clack();
     if (s) state.shown[s.k] = (state.shown[s.k] || 0) + 1;
     state.slideAt = performance.now();
@@ -1722,8 +2135,23 @@ p{margin:0}
   }
   function makeCard(text, kind) {
     const d = document.createElement('div'); d.className = 'card' + (kind ? ' ' + kind : '');
-    const s = document.createElement('span'); s.textContent = text; d.appendChild(s);
+    const s = document.createElement('span'); d.appendChild(s);
+    if (kind === 'emo' && /\s/.test(text)) emojiRow(s, text); else s.textContent = text;
     return d;
+  }
+  // Several emoji side by side: each its own glyph, a set gap apart (two stand well apart, three sit closer).
+  const rowGap = (n) => n === 2 ? 0.5 : 0.16;
+  function emojiRow(el, text) {
+    const parts = text.trim().split(/\s+/);
+    el.classList.add('row'); el.style.gap = rowGap(parts.length) + 'em';
+    el.replaceChildren(...parts.map(p => { const i = document.createElement('i'); i.textContent = p; return i; }));
+  }
+  // The emoji on the result slip: as big as its box allows, whether it is one or a row.
+  function fitResEmoji() {
+    const box = $('resDraw'), el = box.querySelector('.emo');
+    if (!el || !box.clientWidth) return;
+    const n = el.children.length || 1;
+    el.style.fontSize = Math.floor(Math.min(88, box.clientHeight * 0.62, box.clientWidth * 0.86 / (n * 1.28 + (n - 1) * rowGap(n)))) + 'px';
   }
   function stopReel() {
     clearTimeout(state.slideTimer); clearTimeout(state.leadTimer); clearTimeout(state.nopeTimer);
@@ -1736,6 +2164,7 @@ p{margin:0}
     const now = performance.now();
     if (state.paused) return;
     if (state.phase === 'ready') { sound.unlock(); startLeader(); return; }
+    if (seats) return;                                    // with a spot each, the spots are the buttons
     if ((state.phase !== 'slides' && state.phase !== 'after') || now < state.lockUntil) return;
     const r = state.cur;
     let i = state.idx;
@@ -1744,15 +2173,19 @@ p{margin:0}
     else if (state.phase === 'after') { clearTimeout(state.slideTimer); missed(); }        // too late: it had already gone
     else wrong(r.seq[i], now);
   }
-  function wrong(s, now) {
-    state.wrongTaps++;
-    if (s && !state.wrongs.includes(s)) state.wrongs.push(s);
-    sound.buzz(); vibrate(60);
-    const tape = $('nope'); tape.textContent = s ? s.t : 'Nope';
-    if (wrongEnds) { stopReel(); lateTakeover('Wrong slide', 'wrong'); return; }
-    // a long name gets smaller lettering, so the whole of it fits on the tape
+  const slideName = (s) => (s.e && !/\s/.test(s.e) ? s.e + ' ' : '') + s.t;      // one emoji goes with its name; a row of them does not
+  // a long name gets smaller lettering, so the whole of it fits on the tape
+  function fitTape(tape) {
     tape.style.fontSize = '';
     for (let z = 0.94; z > 0.6 && tape.scrollWidth > tape.clientWidth + 1; z -= 0.06) tape.style.fontSize = `calc(12px * var(--z-label) * ${z.toFixed(2)})`;
+  }
+  function wrong(s, now) {
+    state.wrongTaps++;
+    if (s && !state.wrongs.includes(s)) { state.wrongs.push(s); state.wrongWho.push([]); }
+    sound.buzz(); vibrate(60);
+    const tape = $('nope'); tape.textContent = s ? slideName(s) : 'Nope';
+    if (wrongEnds) { stopReel(); lateTakeover('Wrong slide', 'wrong'); return; }
+    fitTape(tape);
     // freeze the reel with the slide's name on it, then carry on from where it stopped
     const b = $('well'), cap = $('early');
     b.classList.remove('early'); void b.offsetWidth; b.classList.add('early');
@@ -1786,7 +2219,8 @@ p{margin:0}
   // "Skip it": swap this round's reel for a fresh one from the same shelf and start the round over. Nothing counts.
   function spare() {
     const used = new Set(state.plan.concat(state.spent));
-    const all = REELS.filter(r => !used.has(r.id) && usable(r) && !(mix === 'photos' && r.words));
+    const kinds = new Set(state.plan.map(id => (reelById(id) || {}).x).filter(Boolean));      // one of a kind per game, skips included
+    const all = REELS.filter(r => !used.has(r.id) && usable(r) && !(r.x && kinds.has(r.x)) && !(mix === 'photos' && r.words));
     const here = state.cur ? all.filter(r => r.pool === state.cur.reel.pool) : [];
     return shuffle(here.length ? here : all);
   }
@@ -1866,7 +2300,7 @@ p{margin:0}
     const pair = q ? BULL : WIN;                                     // a win lights the table green; a quick draw is a red-and-cream target
     el.style.setProperty('--ground', pair[0]); el.style.setProperty('--fg', pair[1]);
     el.classList.remove('out'); el.classList.toggle('bull', q);
-    $('celeEyebrow').textContent = `Round ${state.round} of ${state.total}`;
+    $('celeEyebrow').textContent = (seats && state.players[state.winner] ? state.players[state.winner].e + '  ' : '') + `Round ${state.round} of ${state.total}`;
     const headline = q ? 'Quick draw!' : WIN_LINES[Math.floor(Math.random() * WIN_LINES.length)];
     $('celeTitle').textContent = headline;
     $('celeUnit').textContent = 'seconds';
@@ -1891,6 +2325,176 @@ p{margin:0}
   }
 
   // ───────────── the review ─────────────
+  // ───────────── a spot each: everyone makes their own button by touching the screen, the way Tap App does it ─────────────
+  // A spot is a player: it has a face, a score and a place (as fractions of the screen, so it survives a resize).
+  // A wrong tap locks only that spot, for LOCK_MS; the reel keeps running for everyone else.
+  const padEls = [];
+  const padR = () => { const s = $('screen-round'); return Math.max(31, Math.min(44, Math.min(s.clientWidth, s.clientHeight) * 0.085)); };
+  // where a spot may not sit: the question, the viewer, the keys along the bottom and the corner furniture
+  function keepOuts() {
+    const scr = $('screen-round'), out = [];
+    scr.style.setProperty('--pd', (2 * padR()) + 'px');   // the size of a spot also sets the depth of the strip along the top, so set it before measuring
+    const o = scr.getBoundingClientRect();
+    const add = (el, pad) => {
+      if (!el || el.hidden) return;
+      const b = el.getBoundingClientRect(); if (!b.width || !b.height) return;
+      out.push([b.left - o.left - pad, b.top - o.top - pad, b.right - o.left + pad, b.bottom - o.top + pad]);
+    };
+    add(scr.querySelector('.ask'), 2); add(scr.querySelector('.viewer'), 12); add(scr.querySelector('.under'), 6); add($('corner'), 6);
+    add($('ctrl'), 14);                                   // well clear of Pause
+    return out;
+  }
+  function seatFits(x, y, self) {
+    const scr = $('screen-round'), W = scr.clientWidth, H = scr.clientHeight, r = padR();
+    if (x < r + 4 || y < r + 4 || x > W - r - 4 || y > H - r - 4) return false;
+    for (const [l, t, rt, b] of state.keep) { const dx = Math.max(l - x, 0, x - rt), dy = Math.max(t - y, 0, y - b); if (dx * dx + dy * dy < r * r) return false; }
+    for (const p of state.players) { if (p === self || p.fx == null) continue; if (Math.hypot(p.fx * W - x, p.fy * H - y) < 2 * r + 8) return false; }
+    return true;
+  }
+  // a finger rarely lands on a perfect place, so the spot slides to the nearest one that is free:
+  // straight up, down or across if that works, and no further than it has to go
+  function settleSeat(x, y, self) {
+    const scr = $('screen-round');
+    let spot = seatFits(x, y, self) ? [x, y] : null;
+    const far = Math.max(scr.clientWidth, scr.clientHeight);
+    for (let d = 6; !spot && d < far; d += 6) {
+      const n = 4 * Math.ceil(Math.max(12, d / 3) / 4);
+      const order = [n / 4, 3 * n / 4, 0, n / 2];
+      for (let i = 0; i < n; i++) if (!order.includes(i)) order.push(i);
+      for (const i of order) {
+        const a = i * 2 * Math.PI / n, ux = Math.cos(a), uy = Math.sin(a);
+        if (!seatFits(x + d * ux, y + d * uy, self)) continue;
+        let lo = Math.max(0, d - 6), hi = d;              // close in on the nearest free point along that line
+        for (let t = 0; t < 6; t++) { const mid = (lo + hi) / 2; if (seatFits(x + mid * ux, y + mid * uy, self)) hi = mid; else lo = mid; }
+        spot = [x + hi * ux, y + hi * uy];
+        break;
+      }
+    }
+    if (!spot) return null;
+    // along the top edge there is one row of spots: keep it a tidy row
+    const top = scr.querySelector('.ask').getBoundingClientRect().top - scr.getBoundingClientRect().top;
+    if (spot[1] < top && seatFits(spot[0], (top + 2) / 2, self)) spot[1] = (top + 2) / 2;
+    return spot;
+  }
+  function addSeat(x, y) {
+    state.keep = keepOuts();
+    const spot = state.players.length < MAX_SEATS ? settleSeat(x, y, null) : null;
+    if (!spot) { sound.buzz(); vibrate(40); return; }
+    const scr = $('screen-round'), fx = spot[0] / scr.clientWidth, fy = spot[1] / scr.clientHeight;
+    state.players.push({ e: takeEmoji(), score: 0, hx: fx, hy: fy, fx, fy, lockUntil: 0, fresh: true });
+    sound.click(); vibrate(15);
+    state.seatHold = performance.now() + SEAT_HOLD_MS;
+    clearTimeout(state.seatTimer); state.seatTimer = setTimeout(paintSeats, SEAT_HOLD_MS + 30);
+    renderPads(); paintSeats();
+  }
+  function renderPads() {
+    const layer = $('pads'), scr = $('screen-round'), W = scr.clientWidth, H = scr.clientHeight;
+    scr.style.setProperty('--pd', (2 * padR()) + 'px');
+    layer.textContent = ''; padEls.length = 0;
+    if (!seats) return;
+    state.players.forEach((p, i) => {
+      if (p.fx == null) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'pad' + (p.fresh ? ' fresh' : ''); p.fresh = false;
+      const x = p.fx * W, y = p.fy * H;
+      b.style.left = x + 'px'; b.style.top = y + 'px';
+      // each face is turned toward the nearest edge of the table, so it reads upright from that seat
+      const edge = [[H - y, 0], [y, 180], [x * 1.5, 90], [(W - x) * 1.5, -90]].sort((a, c) => a[0] - c[0])[0][1];
+      b.style.setProperty('--rot', edge + 'deg');
+      const cap = document.createElement('span'); cap.className = 'cap';
+      const pe = document.createElement('span'); pe.className = 'pe'; pe.textContent = p.e; cap.appendChild(pe);
+      const sc = document.createElement('span'); sc.className = 'chip ps'; sc.textContent = p.score; sc.hidden = state.phase === 'seats';
+      b.append(cap, sc); b.setAttribute('aria-label', 'Player ' + p.e + ', ' + p.score);
+      b.addEventListener('pointerdown', (e) => { if (e.button !== 0 && e.pointerType === 'mouse') return; b.classList.add('down'); onPadTap(i); });
+      const up = () => b.classList.remove('down');
+      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
+      b.addEventListener('contextmenu', (e) => e.preventDefault());
+      b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onPadTap(i); } });
+      padEls[i] = b; layer.appendChild(b);
+    });
+    tickPads();
+  }
+  // after a resize or a new question: every spot stays clear of the viewer and of the others
+  function placePads() {
+    if (!seats) return;
+    const scr = $('screen-round'), W = scr.clientWidth, H = scr.clientHeight;
+    if (scr.hidden || !W || !H) return;
+    state.keep = keepOuts();
+    const mine = state.players.filter(p => p.hx != null);
+    for (const p of mine) p.fx = null;                    // lift them all, then put each back as near its own place as this layout allows
+    for (const p of mine) {
+      const s = settleSeat(p.hx * W, p.hy * H, p) || [p.hx * W, p.hy * H];
+      p.fx = s[0] / W; p.fy = s[1] / H;
+    }
+    renderPads();
+  }
+  // a locked spot counts itself back in
+  function tickPads() {
+    const now = state.paused ? state.pausedAt : performance.now();
+    state.players.forEach((p, i) => {
+      const el = padEls[i]; if (!el) return;
+      const left = p.lockUntil ? p.lockUntil - now : 0, locked = left > 0;
+      if (!locked && p.lockUntil) { p.lockUntil = 0; if (state.phase === 'slides') sound.tick(); }
+      el.classList.toggle('locked', locked);
+      el.style.setProperty('--left', locked ? (left / LOCK_MS).toFixed(3) : '0');
+      const pe = el.querySelector('.pe'), txt = locked ? String(Math.ceil(left / 1000)) : p.e;
+      if (pe.textContent !== txt) pe.textContent = txt;
+    });
+  }
+  function onPadTap(i) {
+    const now = performance.now(), p = state.players[i];
+    if (!p || state.paused) return;
+    if (state.phase === 'seats') { state.players.splice(i, 1); state.pool.push(p.e); sound.click(); vibrate(15); renderPads(); paintSeats(); return; }
+    if (state.phase === 'ready') { sound.unlock(); startLeader(); return; }
+    if ((state.phase !== 'slides' && state.phase !== 'after') || now < state.lockUntil) return;
+    if (p.lockUntil > now) { vibrate(20); return; }                      // still counting back in
+    const r = state.cur;
+    let at = state.idx;
+    if (at > 0 && now - state.slideAt < GRACE_MS) at--;
+    if (at === r.k) { state.winner = i; hit(now); }
+    else if (state.phase === 'after') { clearTimeout(state.slideTimer); missed(); }
+    else wrongPad(i, r.seq[at], now);
+  }
+  function wrongPad(i, s, now) {
+    const p = state.players[i];
+    state.wrongTaps++;
+    if (s) {
+      let at = state.wrongs.indexOf(s);
+      if (at < 0) { state.wrongs.push(s); state.wrongWho.push([]); at = state.wrongs.length - 1; }
+      if (!state.wrongWho[at].includes(p.e)) state.wrongWho[at].push(p.e);
+    }
+    sound.buzz(); vibrate(60);
+    p.lockUntil = now + LOCK_MS; tickPads();
+    // the reel does not stop for one player's mistake: the tape names what they hit until the next slide comes up
+    const tape = $('nope'); tape.textContent = p.e + '  ' + (s ? s.t : 'Nope');
+    fitTape(tape); tape.classList.add('show');
+    clearTimeout(state.nopeTimer);
+    state.nopeTimer = setTimeout(() => tape.classList.remove('show'), NOPE_HOLD_MS);
+  }
+  // Before round one: the round screen with nothing on the reel, and every touch makes a spot.
+  function openSeats() {
+    stopReel(); state.loadToken++;
+    state.phase = 'seats'; state.cur = null;
+    state.players = state.players.filter(p => p.hx != null);         // only players with a spot sit at this table
+    $('askEyebrow').textContent = 'Set the table';
+    $('qText').textContent = 'Touch the screen to make your button';
+    $('slide').replaceChildren(); $('slideNo').textContent = 'Players';
+    const lead = $('leader'); lead.hidden = false; lead.className = 'leader wait';
+    $('skipBtn').hidden = true; $('giveUp').hidden = true; disarmGiveUp();
+    $('seatStart').hidden = false;
+    show('round', roundPair());
+    paintSeats();
+    requestAnimationFrame(() => { placePads(); paintSeats(); });
+  }
+  function paintSeats() {
+    const n = state.players.length;
+    $('leadNum').textContent = n ? plural(n, 'player') + ' in\nTouch a spot again to take it away' : 'Lay the phone flat\nOne touch each, anywhere there is room\nThat spot is your button';
+    $('seatStart').disabled = !n || performance.now() < state.seatHold;          // Start waits a beat after the last spot lands
+  }
+  function closeSeats() {
+    if (state.phase !== 'seats' || !state.players.length) return;
+    sound.unlock(); startRound();
+  }
+
   function showResult(won, why, instant) {
     const r = state.cur, t = r.target;
     state.phase = 'result';
@@ -1898,7 +2502,10 @@ p{margin:0}
     $('resEyebrow').textContent = won ? (state.quick ? 'Quick draw · double points' : 'Correct') : why === 'missed' ? 'Missed it' : why === 'wrong' ? 'Wrong slide' : 'Everyone out';
     $('resEyebrow').classList.toggle('red', won && state.quick);
     const shot = $('resShot'); shot.hidden = !t.img; if (t.img) shot.src = 'img/' + t.k + '.webp';
-    $('resFound').classList.toggle('words', !t.img);
+    const draw = $('resDraw'); draw.hidden = !(t.svg || t.e); draw.textContent = '';   // a drawn slide or an emoji takes the photo's place
+    if (t.svg) draw.innerHTML = t.svg;
+    else if (t.e) { const d = document.createElement('div'); d.className = 'emo'; if (/\s/.test(t.e)) emojiRow(d, t.e); else d.textContent = t.e; draw.appendChild(d); }
+    $('resFound').classList.toggle('words', !(t.img || t.svg || t.e));
     $('resName').textContent = t.t;
     const secs = r.interval + (r.interval === 1 ? ' second' : ' seconds');
     const away = r.k - state.idx;
@@ -1907,16 +2514,32 @@ p{margin:0}
       : away > 0 ? `This was the one to wait for, ${plural(away, 'slide')} further on. Nobody scores.` : 'This was the one to wait for. Nobody scores.';
     $('resNote').textContent = t.n || ''; $('resNote').hidden = !t.n;
     const fl = $('resFalseList'); fl.textContent = '';
-    for (const s of state.wrongs) {
-      const li = document.createElement('li'), b = document.createElement('b'); b.textContent = s.t;
-      li.append(b, document.createTextNode(s.n ? '  ' + s.n : ''));
+    state.wrongs.forEach((s, at) => {
+      const who = seats && state.wrongWho[at] && state.wrongWho[at].length ? state.wrongWho[at].join(' ') : '';      // whose spots hit it
+      const li = document.createElement('li'), b = document.createElement('b'); b.textContent = slideName(s);
+      li.append(b, document.createTextNode((s.n ? '  ' + s.n : '') + (who ? '  ' + who : '')));
       fl.appendChild(li);
-    }
+    });
     $('resFalse').hidden = !state.wrongs.length;
     $('resFalseLabel').textContent = state.wrongs.length === 1 ? 'Wrong tap' : 'Wrong taps';
     const who = $('who'); who.textContent = ''; who.hidden = false;
+    who.classList.toggle('compact', seats || !won);         // faces nobody needs to tap
     $('plate').hidden = true; $('nextBtn').hidden = true;
-    if (won && state.players.length === 0) {
+    if (seats) {
+      // the game saw whose spot it was, so the points go straight on
+      const champ = won ? state.players[state.winner] : null;
+      if (champ) { champ.score += state.pts; renderScores(); }
+      $('whoLabel').textContent = champ ? champ.e + (state.pts === 2 ? ' got it. Two points.' : ' got it.') : (state.players.length ? 'Scores' : 'No points yet');
+      state.players.forEach((p) => {
+        const b = document.createElement('button'); b.className = 'pbtn' + (p === champ ? ' won' : ''); b.type = 'button'; b.disabled = true;
+        const e = document.createElement('span'); e.className = 'e'; e.textContent = p.e;
+        const n = document.createElement('b'); n.textContent = p.score;
+        b.append(e, n); b.setAttribute('aria-label', 'Player ' + p.e + ', ' + p.score);
+        who.appendChild(b);
+      });
+      who.hidden = !who.children.length;
+      $('nextBtn').hidden = false;
+    } else if (won && state.players.length === 0) {
       handAvatar('First point', 'Whoever got that, this is you.');      // nobody has a face yet, so the winner gets one here
     } else {
       // every face with its score; after a win they are the buttons that take the points
@@ -1939,7 +2562,7 @@ p{margin:0}
     const last = state.round >= state.total;
     $('nextBtn').textContent = last ? 'Final scores' : 'Next round';
     show('result', roundPair(), instant);
-    fitResName();
+    fitResName(); fitResEmoji();
     if (!last) warmNext();
   }
 
@@ -1976,7 +2599,7 @@ p{margin:0}
     const top = ps.length ? ps[0].score : 0;
     const winners = ps.filter(p => p.score === top);
     $('endEyebrow').textContent = !ps.length ? 'Game over' : winners.length === 1 ? 'Winner' : 'Tie game';
-    $('endHero').textContent = ps.length ? winners.map(p => p.e).join(' ') : '🫥';
+    $('endHero').textContent = ps.length ? winners.map(p => p.e).join(' ') : '😶';
     $('endLine').textContent = !ps.length ? 'Nobody scored. Tough reels.' : winners.length === 1 ? `Wins with ${plural(top, 'point')}.` : `Tied at ${top}.`;
     const rank = $('rank'); rank.textContent = '';
     for (const p of ps) {
@@ -2003,29 +2626,36 @@ p{margin:0}
     const on = (id, v) => { const el = $(id); el.classList.toggle('on', !!v); el.setAttribute('aria-pressed', v ? 'true' : 'false'); };
     on('paceBrisk', pace === 'brisk'); on('paceSteady', pace === 'steady'); on('paceSlow', pace === 'slow');
     on('wrongOut', !wrongEnds); on('wrongEnd', wrongEnds);
+    on('seatsOff', !seats); on('seatsOn', seats);
+    $('wrongOut').disabled = seats; $('wrongEnd').disabled = seats; $('wrongHint').hidden = !seats;
     on('mixAll', mix === 'all'); on('mixPhotos', mix === 'photos');
     on('startAuto', autoStart); on('startTap', !autoStart);
     on('sndOn', sound.on); on('sndOff', !sound.on);
     const every = PACES[pace] === 2 ? 'two seconds' : PACES[pace] === 3 ? 'three seconds' : PACES[pace] + ' seconds';
     $('rule2b').textContent = autoStart ? 'Watch the slides.' : 'Start the reel.';
     $('rule2').textContent = (autoStart ? 'After a three, two, one, a' : 'One tap on Start, a three, two, one, and a') + ` new slide comes up every ${every}. Nearly all of them are not it.`;
-    $('rule5').textContent = wrongEnds ? 'The button buzzes, the round is over and nobody scores.' : 'The button buzzes and the tape says what you hit. You sit out the rest of the round.';
+    $('rule5').textContent = seats ? 'Your spot buzzes and locks for five seconds, counting itself back in. The reel carries on for everyone else.'
+      : wrongEnds ? 'The button buzzes, the round is over and nobody scores.' : 'The button buzzes and the tape says what you hit. You sit out the rest of the round.';
+    $('rule0').hidden = !seats;
+    $('rule3b').textContent = seats ? 'Hit your spot when you see one.' : 'Hit the button when you see one.';
+    $('rule3').textContent = 'The right slide can be the very first, or take half a minute to turn up. ' + (seats ? "First spot hit while it's showing wins the round." : "First hand on the button while it's showing wins the round.");
+    $('rule7').textContent = seats ? 'Your score rides on your spot. Most points after ten rounds takes it.' : 'Winners get an emoji. Most points after ten rounds takes it.';
     document.querySelectorAll('#faceOpts .opt').forEach(b => { const v = b.dataset.face === face; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v ? 'true' : 'false'); });
     const photos = new Set(); let words = 0;
-    for (const r of REELS) { if (r.words) words++; else r.yes.concat(r.no).forEach(s => photos.add(s.k)); }
-    $('settingsDeckInfo').textContent = `${REELS.length} reels: ${REELS.length - words} of photos (${photos.size} slides between them) and ${words} of names and numbers. Each game draws ten.`;
+    for (const r of REELS) { if (r.words) words++; r.yes.concat(r.no).forEach(s => { if (s.img) photos.add(s.k); }); }
+    $('settingsDeckInfo').textContent = `${REELS.length} reels: ${REELS.length - words} of pictures (${photos.size} photos, plus emoji and drawings) and ${words} of names and numbers. Each game draws ten.`;
   }
   function setOpt(key, value, apply) { apply(); store.set(key, value); paintSettings(); }
 
   // ───────────── pause / quit ─────────────
   function pauseGame() {
     const p = state.phase;
-    if (state.paused || !['loading', 'ready', 'leader', 'slides', 'after', 'result'].includes(p)) return;
+    if (state.paused || !['seats', 'loading', 'ready', 'leader', 'slides', 'after', 'result'].includes(p)) return;
     state.paused = true; state.pausedPhase = p; state.pausedAt = performance.now();
     if (p === 'slides' || p === 'after') { state.pausedRemain = Math.max(0, state.nextAt - state.pausedAt); clearTimeout(state.slideTimer); }   // freeze the reel where it is
     if (p === 'leader') clearTimeout(state.leadTimer);
     disarmQuit();
-    $('pauseTitle').textContent = `Round ${state.round} of ${state.total}`;
+    $('pauseTitle').textContent = p === 'seats' ? 'Setting the table' : `Round ${state.round} of ${state.total}`;
     openSheet('pause');
   }
   function resumeGame() {
@@ -2033,6 +2663,7 @@ p{margin:0}
     const now = performance.now(), gap = now - state.pausedAt, p = state.pausedPhase;
     state.paused = false;
     closeSheet('pause');
+    for (const pl of state.players) if (pl.lockUntil) pl.lockUntil += gap;   // a locked spot does not count down while the game is paused
     if (p === 'slides' || p === 'after') {                                     // the slide picks up exactly where it stopped
       state.slideAt += gap; if (state.targetAt) state.targetAt += gap;
       state.lockUntil = Math.max(state.lockUntil + gap, now + 300);
@@ -2050,7 +2681,8 @@ p{margin:0}
     disarmQuit();
     stopReel(); state.loadToken++; dots.stop(); clearTimeout(state.celeTimer); $('cele').hidden = true; $('late').hidden = true;
     state.paused = false; state.pendingStart = false; closeSheet('pause');
-    state.players = []; renderScores();
+    state.players = []; renderScores(); renderPads();
+    $('seatStart').hidden = true;
     goHome();
   }
   function disarmQuit() { clearTimeout(state.quitTimer); const q = $('quitBtn'); q.classList.remove('armed'); q.textContent = 'Quit game'; }
@@ -2096,6 +2728,16 @@ p{margin:0}
     $('paceSlow').addEventListener('click', () => setOpt('tapwhen.pace', 'slow', () => { pace = 'slow'; }));
     $('wrongOut').addEventListener('click', () => setOpt('tapwhen.wrong', 'out', () => { wrongEnds = false; }));
     $('wrongEnd').addEventListener('click', () => setOpt('tapwhen.wrong', 'end', () => { wrongEnds = true; }));
+    const setSeats = (v) => setOpt('tapwhen.seats', v, () => { seats = v; $('screen-round').classList.toggle('spots', v); renderPads(); });
+    $('seatsOff').addEventListener('click', () => setSeats(false));
+    $('seatsOn').addEventListener('click', () => setSeats(true));
+    $('seatStart').addEventListener('click', closeSeats);
+    $('screen-round').addEventListener('pointerdown', (e) => {          // setting the table: a touch anywhere makes a spot
+      if (state.phase !== 'seats' || state.paused || (e.button !== 0 && e.pointerType === 'mouse') || e.target.closest('button')) return;
+      const o = $('screen-round').getBoundingClientRect();
+      addSeat(e.clientX - o.left, e.clientY - o.top);
+    });
+    setInterval(() => { if (seats && state.players.some(p => p.lockUntil)) tickPads(); }, 100);
     $('mixAll').addEventListener('click', () => setOpt('tapwhen.mix', 'all', () => { mix = 'all'; }));
     $('mixPhotos').addEventListener('click', () => setOpt('tapwhen.mix', 'photos', () => { mix = 'photos'; }));
     $('startAuto').addEventListener('click', () => setOpt('tapwhen.autostart', true, () => { autoStart = true; }));
@@ -2112,6 +2754,7 @@ p{margin:0}
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { const s = anySheet(); if (s) closeSheet(s); else if (state.paused) resumeGame(); else pauseGame(); return; }
       if (state.paused || anySheet()) return;
+      if (seats && /^[1-8]$/.test(e.key) && state.players[e.key - 1]) { onPadTap(e.key - 1); return; }     // at a keyboard, spots are the number keys
       if (e.key !== ' ' && e.key !== 'Enter') return;
       if (state.phase === 'cele') { e.preventDefault(); if (performance.now() >= state.celeSkipAt) endCelebration(); return; }
       if ((state.phase === 'slides' || state.phase === 'after') && document.activeElement !== big) { e.preventDefault(); onBigTap(); }
@@ -2128,6 +2771,7 @@ p{margin:0}
   }
   function boot(data) {
     wire(); applyFace(store.get('tapwhen.face', store.get('notyet.face', DEFAULT_FACE)), false); paintSettings();
+    $('screen-round').classList.toggle('spots', seats);
     const d = data || {};
     if (d.v === 1 && Array.isArray(d.plan) && d.plan.length && d.plan.every(reelById) && d.round > 0) {
       Object.assign(state, { total: d.total || d.plan.length, plan: d.plan, spent: d.spent || [], players: d.players || [], pool: d.pool && d.pool.length ? d.pool : shuffle(EMOJI),
@@ -2142,7 +2786,6 @@ p{margin:0}
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(snapshot);
   if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot);
   else boot(window.claude && window.claude.hot ? window.claude.hot.data : null);
-
 })();
 </script>
 </body>
