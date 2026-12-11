@@ -296,6 +296,21 @@ p{margin:0}
 .opt:active{opacity:.55}
 .opt .t{grid-column:1;font-size:calc(20px*var(--z-ask));line-height:1.2}
 .opt .d{grid-column:1;font-size:calc(13.5px*var(--z-text));line-height:1.5;opacity:.76;margin-top:4px}
+/* a setting with a number in it: a line that says it, and a slider under it */
+.numset{padding:14px 0 8px;border-top:1px solid rgba(128,128,128,.4);border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);
+  border-bottom:1px solid rgba(128,128,128,.4);border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.numset .t{font-family:var(--f-ask);font-weight:var(--w-ask);font-stretch:var(--s-ask);font-size:calc(20px*var(--z-ask));line-height:1.2}
+.numset .d{font-size:calc(13.5px*var(--z-text));line-height:1.5;opacity:.76;margin-top:4px}
+.range{display:flex;align-items:center;gap:12px;margin-top:6px}
+.range span{flex:0 0 auto;min-width:1.6em;text-align:center;font-family:var(--f-label);font-weight:var(--w-label);font-size:calc(12px*var(--z-label));opacity:.76}
+.slide{--f:1;--at:calc(15px + (100% - 30px)*var(--f));-webkit-appearance:none;appearance:none;flex:1 1 auto;min-width:0;height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.slide::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:rgba(128,128,128,.3);background:linear-gradient(to right,var(--red) var(--at),color-mix(in srgb,var(--fg) 16%,transparent) var(--at));box-shadow:inset 0 2px 0 rgba(0,0,0,.22)}
+.slide::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-10px;border:0;border-radius:50%;background:var(--red);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 0 0 4px rgba(225,38,28,.22),0 3px 6px rgba(0,0,0,.28)}
+.slide::-moz-range-track{height:10px;border-radius:5px;background:rgba(128,128,128,.3);box-shadow:inset 0 2px 0 rgba(0,0,0,.22)}
+.slide::-moz-range-progress{height:10px;border-radius:5px;background:var(--red)}
+.slide::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--red);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 0 0 4px rgba(225,38,28,.22)}
+.slide:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 /* each choice has a lamp: lit red when it's the one in force */
 .opt::after{content:"";grid-column:2;grid-row:1/span 2;width:22px;height:22px;border-radius:50%;background:rgba(128,128,128,.3);background:color-mix(in srgb,var(--fg) 16%,transparent);box-shadow:inset 0 2px 0 rgba(0,0,0,.22)}
 .opt.on::after{background:var(--red);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 0 0 4px rgba(225,38,28,.22)}
@@ -325,11 +340,19 @@ p{margin:0}
 .pad .ps{position:absolute;left:50%;top:50%;gap:0;height:calc(var(--pd)*.25);min-width:calc(var(--pd)*.25);justify-content:center;border-radius:calc(var(--pd)*.07);padding:0 calc(var(--pd)*.07 - var(--t-label)) 0 calc(var(--pd)*.07);font-size:calc(var(--pd)*.13*var(--z-label));pointer-events:none;
   transform:translate(-50%,-50%) rotate(var(--rot,0deg)) translate(calc(var(--pd)*.31),calc(var(--pd)*-.31)) rotate(5deg)}
 .pad .ps.x{font-size:calc(var(--pd)*.2);line-height:1;letter-spacing:0;padding:0 0 calc(var(--pd)*.02);background:var(--red);color:var(--cream)}
+/* a locked spot cools down: pressed in and greyed, under a shadow that sweeps away clockwise from that player's own twelve o'clock */
 .pad.locked{cursor:default}
-.pad.locked .cap{background:#7b7265;transform:translateY(-1px);box-shadow:0 1px 0 #48423a,0 3px 5px rgba(0,0,0,.5)}
-.pad.locked .pe{color:var(--cream);font-family:var(--f-num);font-weight:var(--w-num);font-stretch:var(--s-num);font-size:calc(var(--pd)*.42)}
-.pad.locked::after{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--red) calc(var(--left,0)*360deg),transparent 0);
-  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px));mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px))}
+.pad.locked .cap{transform:translateY(-1px);box-shadow:0 1px 0 #b3a88e,0 3px 5px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.5)}
+.pad.locked .pe{filter:grayscale(1);opacity:.6}
+.pad.locked .cap::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from var(--rot,0deg),transparent calc((1 - var(--left,0))*360deg),rgba(38,31,26,.8) 0)}
+.pad.locked::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from var(--rot,0deg),transparent calc((1 - var(--left,0))*360deg),var(--red) 0);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(87% - .5px),#000 87%);mask:radial-gradient(closest-side,transparent calc(87% - .5px),#000 87%)}
+.pad.no{animation:padno .36s ease}
+@keyframes padno{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.pad.back{animation:padback .42s var(--spring)}
+@keyframes padback{from{transform:scale(.86)}to{transform:none}}
 .pad.fresh{animation:padin .32s var(--spring) both}
 @keyframes padin{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 .pad:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
@@ -505,13 +528,17 @@ p{margin:0}
         <div class="eyebrow">Buttons</div>
         <div class="opts">
           <button class="opt" id="seatsOff" type="button"><span class="t">One big button</span><span class="d">Everyone shares it. After a right tap, say who got it.</span></button>
-          <button class="opt" id="seatsOn" type="button"><span class="t">A spot each</span><span class="d" id="seatsDesc">Everyone touches the screen to make their own button. The game knows who tapped, and a wrong tap locks your spot for 10 seconds.</span></button>
+          <button class="opt" id="seatsOn" type="button"><span class="t">A spot each</span><span class="d">Everyone touches the screen to make their own button. The game knows who tapped, and a wrong tap locks only that spot.</span></button>
         </div>
       </div>
       <div class="group">
         <div class="eyebrow">A wrong tap</div>
-        <p class="hint" id="wrongHint" hidden>With a spot each, a wrong tap locks that spot for 10 seconds and the reel carries on.</p>
-        <div class="opts">
+        <div class="numset" id="lockSet" hidden>
+          <div class="t" id="lockTitle">Locks your spot for 10 seconds</div>
+          <div class="d">The spot cools down on its own, and the reel carries on for everyone else.</div>
+          <div class="range"><span aria-hidden="true">1</span><input class="slide" id="lockRange" type="range" min="1" max="10" step="1" value="10" aria-label="Seconds a wrong tap locks a spot"><span aria-hidden="true">10</span></div>
+        </div>
+        <div class="opts" id="wrongOpts">
           <button class="opt" id="wrongOut" type="button"><span class="t">Sits you out</span><span class="d">The reel stops for a second, then carries on for everyone else.</span></button>
           <button class="opt" id="wrongEnd" type="button"><span class="t">Ends the round</span><span class="d">One wrong tap and nobody scores.</span></button>
         </div>
@@ -592,7 +619,7 @@ p{margin:0}
   const LATE_SHOW_MS = 1200;    // how long "Missed it" holds the screen
   const START_LOCK_MS = 150;
   const MIX = { all: { animals: 2, landmarks: 1, art: 1, planets: 1, flags: 1, emoji: 1, drawn: 2, words: 1 }, photos: { animals: 2, landmarks: 2, art: 1, planets: 1, flags: 1, emoji: 1, drawn: 2, words: 0 } };
-  const LOCK_MS = 10000, MAX_SEATS = 8;   // a spot each: how long a wrong tap locks a spot, and how many spots a table can hold
+  const LOCK_MIN = 1, LOCK_MAX = 10, MAX_SEATS = 8;   // a spot each: the shortest and longest a wrong tap can lock a spot (seconds; Settings picks), and how many spots a table can hold
   const SEAT_HOLD_MS = 1100;             // and how long Start stays shut after a spot lands, so a finger still on its way down cannot start the game
 
   // ───────────── the slides: what each photo is called when the machine names it ─────────────
@@ -1434,6 +1461,8 @@ p{margin:0}
   let mix = store.get('tapwhen.mix', 'all') === 'photos' ? 'photos' : 'all';
   let autoStart = store.get('tapwhen.autostart', true) !== false;
   let seats = store.get('tapwhen.seats', false) === true;     // a spot each, rather than one shared button
+  const lockIn = (v) => Math.min(LOCK_MAX, Math.max(LOCK_MIN, Math.round(Number(v)) || LOCK_MAX));
+  let lockSecs = lockIn(store.get('tapwhen.lock', LOCK_MAX));   // how long a wrong tap locks a spot
 
   // ───────────── state ─────────────
   const state = {
@@ -2337,7 +2366,7 @@ p{margin:0}
   // ───────────── the review ─────────────
   // ───────────── a spot each: everyone makes their own button by touching the screen, the way Tap App does it ─────────────
   // A spot is a player: it has a face, a score and a place (as fractions of the screen, so it survives a resize).
-  // A wrong tap locks only that spot, for LOCK_MS; the reel keeps running for everyone else.
+  // A wrong tap locks only that spot, for as long as Settings says (lockSecs); the reel keeps running for everyone else.
   const padEls = [];
   // How big a spot is. Upright there are three rows of them, one over the question and two under the viewer, and they share
   // what the viewer can spare; three must still fit across. A phone on its side gives them a column of their own.
@@ -2497,7 +2526,7 @@ p{margin:0}
       b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onPadTap(i); } });
       padEls[i] = b; layer.appendChild(b);
     });
-    tickPads();
+    tickPads(); keepCooling();
   }
   // after a resize or a new question: every spot stays clear of the viewer and of the others
   function placePads() {
@@ -2533,19 +2562,28 @@ p{margin:0}
       scr.classList.remove('notop'); scr.style.removeProperty('--arena'); state.keep = keepOuts();
     }
   }
-  // a locked spot counts itself back in
+  // A locked spot cools down: the shadow over it sweeps away as the time runs out, and then it is back in.
   function tickPads() {
     const now = state.paused ? state.pausedAt : performance.now();
     state.players.forEach((p, i) => {
       const el = padEls[i]; if (!el) return;
       const left = p.lockUntil ? p.lockUntil - now : 0, locked = left > 0;
-      if (!locked && p.lockUntil) { p.lockUntil = 0; if (state.phase === 'slides') sound.tick(); }
+      if (!locked && p.lockUntil) {
+        p.lockUntil = 0;
+        if (state.phase === 'slides') sound.tick();
+        el.classList.add('back'); setTimeout(() => el.classList.remove('back'), 440);
+      }
       el.classList.toggle('locked', locked);
-      el.style.setProperty('--left', locked ? (left / LOCK_MS).toFixed(3) : '0');
-      const pe = el.querySelector('.pe'), txt = locked ? String(Math.ceil(left / 1000)) : p.e;
-      if (pe.textContent !== txt) pe.textContent = txt;
+      el.style.setProperty('--left', locked ? Math.min(1, left / (p.lockFor || lockSecs * 1000)).toFixed(4) : '0');
     });
   }
+  // while any spot is cooling, redraw every frame so the sweep is smooth however short the lockout
+  let cooling = 0;
+  function coolFrame() {
+    cooling = 0; tickPads();
+    if (seats && !state.paused && state.players.some(p => p.lockUntil)) cooling = requestAnimationFrame(coolFrame);
+  }
+  function keepCooling() { if (!cooling) cooling = requestAnimationFrame(coolFrame); }
   function onPadTap(i) {
     const now = performance.now(), p = state.players[i];
     if (!p || state.paused) return;
@@ -2569,7 +2607,9 @@ p{margin:0}
       if (!state.wrongWho[at].includes(p.e)) state.wrongWho[at].push(p.e);
     }
     sound.buzz(); vibrate(60);
-    p.lockUntil = now + LOCK_MS; tickPads();
+    p.lockFor = lockSecs * 1000; p.lockUntil = now + p.lockFor;
+    tickPads(); keepCooling();
+    const el = padEls[i]; if (el) { el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); }      // a shake of the head
     // the reel does not stop for one player's mistake: the tape names what they hit until the next slide comes up
     const tape = $('nope'); tape.textContent = p.e + '  ' + (s ? s.t : 'Nope');
     fitTape(tape); tape.classList.add('show');
@@ -2734,17 +2774,16 @@ p{margin:0}
     on('paceBrisk', pace === 'brisk'); on('paceSteady', pace === 'steady'); on('paceSlow', pace === 'slow');
     on('wrongOut', !wrongEnds); on('wrongEnd', wrongEnds);
     on('seatsOff', !seats); on('seatsOn', seats);
-    $('wrongOut').disabled = seats; $('wrongEnd').disabled = seats; $('wrongHint').hidden = !seats;
+    $('wrongOpts').hidden = seats; $('lockSet').hidden = !seats;       // a wrong tap means something else with a spot each: a lockout, and how long
+    $('lockTitle').textContent = 'Locks your spot for ' + plural(lockSecs, 'second');
+    const range = $('lockRange'); range.value = lockSecs; range.style.setProperty('--f', ((lockSecs - LOCK_MIN) / (LOCK_MAX - LOCK_MIN)).toFixed(3));
     on('mixAll', mix === 'all'); on('mixPhotos', mix === 'photos');
     on('startAuto', autoStart); on('startTap', !autoStart);
     on('sndOn', sound.on); on('sndOff', !sound.on);
     const every = PACES[pace] === 2 ? 'two seconds' : PACES[pace] === 3 ? 'three seconds' : PACES[pace] + ' seconds';
     $('rule2b').textContent = autoStart ? 'Watch the slides.' : 'Start the reel.';
     $('rule2').textContent = (autoStart ? 'After a three, two, one, a' : 'One tap on Start, a three, two, one, and a') + ` new slide comes up every ${every}. Nearly all of them are not it.`;
-    const lock = LOCK_MS / 1000;                         // the lockout is said in three places, all from the one number
-    $('seatsDesc').textContent = `Everyone touches the screen to make their own button. The game knows who tapped, and a wrong tap locks your spot for ${lock} seconds.`;
-    $('wrongHint').textContent = `With a spot each, a wrong tap locks that spot for ${lock} seconds and the reel carries on.`;
-    $('rule5').textContent = seats ? `Your spot buzzes and locks for ${lock} seconds, counting itself back in. The reel carries on for everyone else.`
+    $('rule5').textContent = seats ? `Your spot buzzes and cools down for ${plural(lockSecs, 'second')} before it works again. The reel carries on for everyone else.`
       : wrongEnds ? 'The button buzzes, the round is over and nobody scores.' : 'The button buzzes and the tape says what you hit. You sit out the rest of the round.';
     $('rule0').hidden = !seats;
     $('rule3b').textContent = seats ? 'Hit your spot when you see one.' : 'Hit the button when you see one.';
@@ -2774,7 +2813,8 @@ p{margin:0}
     const now = performance.now(), gap = now - state.pausedAt, p = state.pausedPhase;
     state.paused = false;
     closeSheet('pause');
-    for (const pl of state.players) if (pl.lockUntil) pl.lockUntil += gap;   // a locked spot does not count down while the game is paused
+    for (const pl of state.players) if (pl.lockUntil) pl.lockUntil += gap;   // a locked spot does not cool down while the game is paused
+    keepCooling();
     if (p === 'slides' || p === 'after') {                                     // the slide picks up exactly where it stopped
       state.slideAt += gap; if (state.targetAt) state.targetAt += gap;
       state.lockUntil = Math.max(state.lockUntil + gap, now + 300);
@@ -2843,12 +2883,12 @@ p{margin:0}
     $('seatsOff').addEventListener('click', () => setSeats(false));
     $('seatsOn').addEventListener('click', () => setSeats(true));
     $('seatStart').addEventListener('click', closeSeats);
+    $('lockRange').addEventListener('input', (e) => { const v = lockIn(e.target.value); if (v === lockSecs) return; lockSecs = v; store.set('tapwhen.lock', v); sound.tick(); paintSettings(); });
     $('screen-round').addEventListener('pointerdown', (e) => {          // setting the table: a touch anywhere makes a spot
       if (state.phase !== 'seats' || state.paused || (e.button !== 0 && e.pointerType === 'mouse') || e.target.closest('button')) return;
       const o = $('screen-round').getBoundingClientRect();
       addSeat(e.clientX - o.left, e.clientY - o.top);
     });
-    setInterval(() => { if (seats && state.players.some(p => p.lockUntil)) tickPads(); }, 100);
     $('mixAll').addEventListener('click', () => setOpt('tapwhen.mix', 'all', () => { mix = 'all'; }));
     $('mixPhotos').addEventListener('click', () => setOpt('tapwhen.mix', 'photos', () => { mix = 'photos'; }));
     $('startAuto').addEventListener('click', () => setOpt('tapwhen.autostart', true, () => { autoStart = true; }));

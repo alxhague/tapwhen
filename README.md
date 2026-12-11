@@ -14,7 +14,7 @@ A party-game prototype. Each round names one thing to wait for: a carnivore, a l
 Settings → Buttons swaps the one shared button for a button per player, the way Tap App does it. Lay the phone flat; before round one everybody touches the screen, and each touch becomes that player's spot. Spots are as big as the screen allows (about a third of a phone's width) and up to eight fit. A spot slides to the nearest free place clear of the question, the viewer and the other spots, and when the table gets crowded everyone is tidied into rows to make room. The × on a spot takes it away.
 
 - The game knows whose spot was hit, so the points go straight on. Nobody has to say who got it.
-- A wrong tap locks that spot for ten seconds. It counts itself back in, and the reel carries on for everyone else.
+- A wrong tap locks that spot while it cools down: a shadow sweeps off it, with no number to read. Settings sets how long, from 1 to 10 seconds. The reel carries on for everyone else.
 - Once the game is on, the viewer takes back any room the spots are not using.
 - Scores ride on the spots. "Play again" keeps the table as it was set.
 - There is no row of keys under the spots: Start sits inside the viewer, and Skip is on the pause sheet.
@@ -52,7 +52,7 @@ Everything below is in the one `<script>` block in `index.html`.
 - **Emoji reels** (`emoji: true`) are written the same way, with each entry as `'🐬|Dolphins'`: the emoji is the slide, and the name goes on the tape and the result slip.
 - **Drawn reels** have a `gen` instead of slides. Each kind is a maker in `DRAW` that returns one slide, right or wrong: `{ t: 'what to call it', n: 'a line for the slip', svg: '…' }`, drawn in a 900 × 600 box (or `e: '🍒 🍒 🍒'` for a row of emoji). To add a kind, write a maker and give a reel its name as `gen`.
 - **Slides** are 900 × 600 WebP files, the 3:2 of a 35mm slide. To add one, put `name.webp` in `img/`, give it a display name in `NAMES`, and list `name` in a reel.
-- **The rules as numbers** are the constants at the top of the script: rounds per game, the 30-second ceiling, the three paces, the quick-draw window, how long a wrong tap freezes the reel, how many reels each game takes from each shelf (`MIX`), and for a spot each, how long a wrong tap locks a spot (`LOCK_MS`) and how many spots a table holds (`MAX_SEATS`). How big a spot is comes from `padD()`.
+- **The rules as numbers** are the constants at the top of the script: rounds per game, the 30-second ceiling, the three paces, the quick-draw window, how long a wrong tap freezes the reel, how many reels each game takes from each shelf (`MIX`), and for a spot each, the shortest and longest lockout the Settings slider offers (`LOCK_MIN`, `LOCK_MAX`) and how many spots a table holds (`MAX_SEATS`). How big a spot is comes from `padD()`.
 - **Colors and fonts** are tokens in the `:root` block at the top of the stylesheet. The finish for each round is `ROUND_PAIRS` in the script.
 
 Three reels depend on things that change, and were checked in November 2026. EGOT: 22 winners, Steven Spielberg the most recent. The men's World Cup: Spain won in 2026, its second title. The G7: the same seven members at the 2026 summit.
