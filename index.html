@@ -311,18 +311,20 @@ p{margin:0}
 .creds b{font-weight:600}
 
 /* ---------- a spot each: every player's own button, wherever they put a finger down ---------- */
-#screen-round{--pd:66px}
+#screen-round{--pd:100px}
 #screen-round.spots{padding-top:max(76px,calc(var(--pd) + 14px))}
+#screen-round.spots.notop{padding-top:76px}                             /* nobody sits along the top: no strip kept for them */
 #pads{position:absolute;inset:0;z-index:3;pointer-events:none}
 .pad{position:absolute;width:var(--pd);height:var(--pd);margin:calc(var(--pd)/-2) 0 0 calc(var(--pd)/-2);padding:0;border:0;border-radius:50%;background:var(--collar);pointer-events:auto;cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:left .3s var(--ease),top .3s var(--ease);
   box-shadow:inset 0 2px 0 rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.18),0 8px 14px -8px rgba(0,0,0,.4)}
-.pad .cap{position:absolute;inset:8%;border-radius:50%;display:grid;place-items:center;background:var(--cream);transform:translateY(-5px);
+.pad .cap{position:absolute;inset:7%;border-radius:50%;display:grid;place-items:center;background:var(--cream);transform:translateY(-5px);
   box-shadow:0 5px 0 #b3a88e,0 9px 10px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .06s ease,box-shadow .06s ease,background .15s}
 .pad .pe{display:block;font-size:calc(var(--pd)*.44);line-height:1;letter-spacing:0;transform:rotate(var(--rot,0deg));font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .pad.down .cap,.pad:active .cap{transform:translateY(-1px);box-shadow:0 1px 0 #b3a88e,0 3px 5px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.5)}
-.pad .ps{position:absolute;left:50%;top:50%;gap:0;height:22px;padding:0 calc(7px - var(--t-label)) 0 7px;font-size:calc(11px*var(--z-label));pointer-events:none;
-  transform:translate(-50%,-50%) rotate(var(--rot,0deg)) translate(calc(var(--pd)*.4),calc(var(--pd)*-.42)) rotate(5deg)}
+.pad .ps{position:absolute;left:50%;top:50%;gap:0;height:calc(var(--pd)*.25);min-width:calc(var(--pd)*.25);justify-content:center;border-radius:calc(var(--pd)*.07);padding:0 calc(var(--pd)*.07 - var(--t-label)) 0 calc(var(--pd)*.07);font-size:calc(var(--pd)*.13*var(--z-label));pointer-events:none;
+  transform:translate(-50%,-50%) rotate(var(--rot,0deg)) translate(calc(var(--pd)*.31),calc(var(--pd)*-.31)) rotate(5deg)}
+.pad .ps.x{font-size:calc(var(--pd)*.2);line-height:1;letter-spacing:0;padding:0 0 calc(var(--pd)*.02);background:var(--red);color:var(--cream)}
 .pad.locked{cursor:default}
 .pad.locked .cap{background:#7b7265;transform:translateY(-1px);box-shadow:0 1px 0 #48423a,0 3px 5px rgba(0,0,0,.5)}
 .pad.locked .pe{color:var(--cream);font-family:var(--f-num);font-weight:var(--w-num);font-stretch:var(--s-num);font-size:calc(var(--pd)*.42)}
@@ -333,9 +335,14 @@ p{margin:0}
 .pad:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 #screen-round.spots .scores{display:none!important}
 #screen-round.spots .well,#screen-round.spots #early{display:none}
-#screen-round.spots .arena{height:clamp(140px,23vh,260px);padding:0}
+#screen-round.spots .arena{height:var(--arena,calc(var(--pd)*2 - 4px));padding:0}     /* two rows of spots, right down to the bottom edge; less once the game is on, if less is used */
 #screen-round.spots .ask{min-height:calc(1.45*12px*var(--z-label) + 3px + 2.16*var(--z-ask)*clamp(25px,7.6vw,44px))}
-#screen-round.spots .under{min-height:42px}
+#screen-round.spots .under{display:none}
+/* setting the table: Start sits inside the viewer, where no spot can land on it */
+.seatbar{position:absolute;left:0;right:0;bottom:10%;z-index:3;display:flex;justify-content:center}
+.seatbar .pill{margin:0;background:var(--red);color:var(--cream);box-shadow:0 5px 0 var(--red-edge)}
+.seatbar .pill:active{box-shadow:0 1px 0 var(--red-edge)}
+.leader.seat{padding-bottom:calc(10% + 50px)}
 .pill:disabled{opacity:.4;pointer-events:none}
 .opt:disabled{opacity:.4;pointer-events:none}
 .pbtn.won:disabled{background:var(--fg);color:var(--ground);box-shadow:none}
@@ -353,8 +360,10 @@ p{margin:0}
   #screen-round .arena{grid-column:2;grid-row:1/4;align-self:center}
   #screen-round .under{grid-column:2;grid-row:4}
   #screen-round .well{--d:min(24vw,44vh,220px)}
+  #screen-round.spots,#screen-round.spots.notop{padding-top:66px}
+  #screen-round.spots>.col.fill{grid-template-columns:minmax(0,1fr) min(46%,calc(100vh - 96px))}
   #screen-round.spots .arena{height:auto;align-self:stretch}
-  #screen-round.spots .ask{min-height:0}
+  #screen-round.spots .ask{min-height:calc(1.45*12px*var(--z-label) + 3px + 2.16*var(--z-ask)*clamp(20px,7vh,34px))}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -390,7 +399,7 @@ p{margin:0}
           <div class="tape" id="slideNo">Reel</div>
           <div class="win" id="win">
             <div id="slide"></div>
-            <div class="leader" id="leader" hidden><span class="lnum" id="leadNum">3</span></div>
+            <div class="leader" id="leader" hidden><span class="lnum" id="leadNum">3</span></div><div class="seatbar" id="seatBar" hidden><button class="pill small" id="seatStart" type="button">Start</button></div>
             <div class="tape red" id="nope" aria-live="assertive"></div>
           </div>
         </div>
@@ -399,7 +408,7 @@ p{margin:0}
         <div class="tape lg red" id="early">Nope</div>
         <div class="well" id="well"><button class="big" id="bigBtn" type="button" aria-label="Tap when you see it"><span class="legend" id="legend"></span></button></div>
       </div>
-      <div class="row under"><button class="pill ghost small" id="skipBtn" type="button">Skip it</button><button class="pill ghost small" id="giveUp" type="button" hidden>Everyone's out</button><button class="pill small" id="seatStart" type="button" hidden>Start</button></div>
+      <div class="row under"><button class="pill ghost small" id="skipBtn" type="button">Skip it</button><button class="pill ghost small" id="giveUp" type="button" hidden>Everyone's out</button></div>
     </div>
     <div id="pads"></div>
   </section>
@@ -496,12 +505,12 @@ p{margin:0}
         <div class="eyebrow">Buttons</div>
         <div class="opts">
           <button class="opt" id="seatsOff" type="button"><span class="t">One big button</span><span class="d">Everyone shares it. After a right tap, say who got it.</span></button>
-          <button class="opt" id="seatsOn" type="button"><span class="t">A spot each</span><span class="d">Everyone touches the screen to make their own button. The game knows who tapped, and a wrong tap locks your spot for 5 seconds.</span></button>
+          <button class="opt" id="seatsOn" type="button"><span class="t">A spot each</span><span class="d" id="seatsDesc">Everyone touches the screen to make their own button. The game knows who tapped, and a wrong tap locks your spot for 10 seconds.</span></button>
         </div>
       </div>
       <div class="group">
         <div class="eyebrow">A wrong tap</div>
-        <p class="hint" id="wrongHint" hidden>With a spot each, a wrong tap locks that spot for 5 seconds and the reel carries on.</p>
+        <p class="hint" id="wrongHint" hidden>With a spot each, a wrong tap locks that spot for 10 seconds and the reel carries on.</p>
         <div class="opts">
           <button class="opt" id="wrongOut" type="button"><span class="t">Sits you out</span><span class="d">The reel stops for a second, then carries on for everyone else.</span></button>
           <button class="opt" id="wrongEnd" type="button"><span class="t">Ends the round</span><span class="d">One wrong tap and nobody scores.</span></button>
@@ -560,6 +569,7 @@ p{margin:0}
       <div class="eyebrow" id="pauseTitle">Round 3 of 10</div>
       <div class="stack">
         <button class="pill" id="resumeBtn" type="button">Resume</button>
+        <button class="pill ghost" id="pauseSkip" type="button" hidden>Skip this reel</button>
         <button class="pill ghost" id="quitBtn" type="button">Quit game</button>
       </div>
     </div>
@@ -582,7 +592,7 @@ p{margin:0}
   const LATE_SHOW_MS = 1200;    // how long "Missed it" holds the screen
   const START_LOCK_MS = 150;
   const MIX = { all: { animals: 2, landmarks: 1, art: 1, planets: 1, flags: 1, emoji: 1, drawn: 2, words: 1 }, photos: { animals: 2, landmarks: 2, art: 1, planets: 1, flags: 1, emoji: 1, drawn: 2, words: 0 } };
-  const LOCK_MS = 5000, MAX_SEATS = 8;   // a spot each: how long a wrong tap locks a spot, and how many spots a table can hold
+  const LOCK_MS = 10000, MAX_SEATS = 8;   // a spot each: how long a wrong tap locks a spot, and how many spots a table can hold
   const SEAT_HOLD_MS = 1100;             // and how long Start stays shut after a spot lands, so a finger still on its way down cannot start the game
 
   // ───────────── the slides: what each photo is called when the machine names it ─────────────
@@ -1429,7 +1439,7 @@ p{margin:0}
   const state = {
     phase: 'start', round: 0, total: ROUNDS, plan: [], spent: [], players: [], pool: [], shown: {}, bad: {},
     cur: null, idx: -1, slideAt: 0, targetAt: 0, lockUntil: 0, slideTimer: 0, nextAt: 0, leadTimer: 0, leadStep: 0, nopeTimer: 0, armTimer: 0, loadToken: 0,
-    wrongs: [], wrongWho: [], winner: -1, keep: [], seatHold: 0, seatTimer: 0, rt: 0, pts: 1, quick: false, celeTimer: 0, celeSkipAt: 0,
+    wrongs: [], wrongWho: [], winner: -1, keep: [], seatHold: 0, seatTimer: 0, noteTimer: 0, rt: 0, pts: 1, quick: false, celeTimer: 0, celeSkipAt: 0,
     quicks: 0, wrongTaps: 0, missed: 0,
     paused: false, pausedPhase: '', pausedAt: 0, pausedRemain: 0, pendingStart: false, quitTimer: 0
   };
@@ -2063,7 +2073,7 @@ p{margin:0}
     state.wrongs = []; state.wrongWho = []; state.winner = -1; state.idx = -1; state.targetAt = 0;
     for (const p of state.players) p.lockUntil = 0;
     $('askEyebrow').textContent = 'Tap when you see';
-    $('seatStart').hidden = true;
+    $('seatBar').hidden = true;
     $('qText').textContent = reel.q;
     $('slide').replaceChildren();
     $('slideNo').textContent = seats ? `Round ${state.round}/${state.total}` : 'Reel ' + String(state.round).padStart(2, '0');
@@ -2329,11 +2339,20 @@ p{margin:0}
   // A spot is a player: it has a face, a score and a place (as fractions of the screen, so it survives a resize).
   // A wrong tap locks only that spot, for LOCK_MS; the reel keeps running for everyone else.
   const padEls = [];
-  const padR = () => { const s = $('screen-round'); return Math.max(31, Math.min(44, Math.min(s.clientWidth, s.clientHeight) * 0.085)); };
-  // where a spot may not sit: the question, the viewer, the keys along the bottom and the corner furniture
+  // How big a spot is. Upright there are three rows of them, one over the question and two under the viewer, and they share
+  // what the viewer can spare; three must still fit across. A phone on its side gives them a column of their own.
+  function padD() {
+    const s = $('screen-round'), W = s.clientWidth, H = s.clientHeight, short = Math.min(W, H);
+    const side = W > H && H <= 540;
+    const room = side ? short * 0.25 : (H - 0.85 * (Math.min(W, 600) - 40) * 2 / 3 - 150) / 3;
+    return Math.min(150, Math.max(Math.min(short * 0.21, 84), Math.min((short - 26) / 3, room)));     // never smaller than about a fifth of a phone's width
+  }
+  const padR = () => padD() / 2;
+  function sizeSpots() { const d = padD(); if (d > 0) $('screen-round').style.setProperty('--pd', d.toFixed(1) + 'px'); }      // the screen has no size while it is hidden
+  // where a spot may not sit: the question, the viewer and the corner furniture
   function keepOuts() {
     const scr = $('screen-round'), out = [];
-    scr.style.setProperty('--pd', (2 * padR()) + 'px');   // the size of a spot also sets the depth of the strip along the top, so set it before measuring
+    sizeSpots();                                          // the size of a spot also sets the room kept for them above and below, so set it before measuring
     const o = scr.getBoundingClientRect();
     const add = (el, pad) => {
       if (!el || el.hidden) return;
@@ -2376,10 +2395,68 @@ p{margin:0}
     if (spot[1] < top && seatFits(spot[0], (top + 2) / 2, self)) spot[1] = (top + 2) / 2;
     return spot;
   }
+  // Every place a spot could go if the table were laid out in tidy rows: one along the top edge, then rows up from the bottom edge,
+  // each row spread evenly across whatever is clear. This is the most the screen can hold.
+  function seatSlots() {
+    const scr = $('screen-round'), W = scr.clientWidth, H = scr.clientHeight, r = padR(), D = 2 * r + 8, lo = r + 4;
+    const clear = (x, y) => {
+      if (x < lo || y < lo || x > W - lo || y > H - lo) return false;
+      for (const [l, t, rt, b] of state.keep) { const dx = Math.max(l - x, 0, x - rt), dy = Math.max(t - y, 0, y - b); if (dx * dx + dy * dy < r * r) return false; }
+      return true;
+    };
+    const top = scr.querySelector('.ask').getBoundingClientRect().top - scr.getBoundingClientRect().top;
+    const rows = [(top + 2) / 2]; for (let y = H - lo; y > lo; y -= D) rows.push(y);
+    const slots = [];
+    for (const y of rows) {
+      let a = null;
+      for (let x = lo; x <= W - lo + 1; x++) {
+        const ok = x <= W - lo && clear(x, y);
+        if (ok && a === null) a = x;
+        if (ok || a === null) continue;
+        const b = x - 1, n = Math.floor((b - a) / D) + 1;   // the end of a clear run: as many spots along it as will fit, evenly spread
+        for (let i = 0; i < n; i++) {
+          const sx = n === 1 ? (a + b) / 2 : a + i * (b - a) / (n - 1);
+          if (!slots.some(s => Math.hypot(s[0] - sx, s[1] - y) < D - 0.01)) slots.push([sx, y]);
+        }
+        a = null;
+      }
+    }
+    return slots;
+  }
+  // Give every spot (and a newcomer at `extra`, if there is one) a place in those rows, each moving as little as it can.
+  // Returns null if the screen cannot hold them all; otherwise the moves, not yet made.
+  function planRows(extra) {
+    const scr = $('screen-round'), W = scr.clientWidth, H = scr.clientHeight;
+    const who = state.players.filter(p => p.hx != null).map(p => ({ p, x: (p.fx != null ? p.fx : p.hx) * W, y: (p.fy != null ? p.fy : p.hy) * H }));
+    if (extra) who.push({ p: null, x: extra[0], y: extra[1] });
+    const slots = seatSlots();
+    if (slots.length < who.length) return null;
+    const plan = { moves: [], mine: null };
+    while (who.length) {                                  // the nearest pair first
+      let best = null;
+      who.forEach((w, i) => slots.forEach((s, j) => { const d = Math.hypot(w.x - s[0], w.y - s[1]); if (!best || d < best.d) best = { d, i, j }; }));
+      const w = who.splice(best.i, 1)[0], s = slots.splice(best.j, 1)[0];
+      if (w.p) plan.moves.push([w.p, s[0] / W, s[1] / H]); else plan.mine = s;
+    }
+    return plan;
+  }
+  // `home` also makes the new place the spot's own, the one it goes back to after a turn of the phone
+  function takeRows(plan, home) { for (const [p, fx, fy] of plan.moves) { p.fx = fx; p.fy = fy; if (home) { p.hx = fx; p.hy = fy; } } }
+  function seatNote(text) {
+    $('leadNum').textContent = text;
+    clearTimeout(state.noteTimer); state.noteTimer = setTimeout(() => { if (state.phase === 'seats') paintSeats(); }, 1500);
+  }
   function addSeat(x, y) {
+    if (state.players.length >= MAX_SEATS) { sound.buzz(); vibrate(40); seatNote('That is everyone\n' + MAX_SEATS + ' spots is the most'); return; }
     state.keep = keepOuts();
-    const spot = state.players.length < MAX_SEATS ? settleSeat(x, y, null) : null;
-    if (!spot) { sound.buzz(); vibrate(40); return; }
+    let spot = settleSeat(x, y, null);
+    // No room where they touched, or only somewhere far off: tidy the table into rows, if that puts them nearer.
+    const far = (s) => Math.hypot(s[0] - x, s[1] - y);
+    if (!spot || far(spot) > padD() * 1.25) {
+      const plan = planRows([x, y]);
+      if (plan && (!spot || far(plan.mine) < far(spot) - 10)) { takeRows(plan, true); spot = plan.mine; }
+    }
+    if (!spot) { sound.buzz(); vibrate(40); seatNote('No room left on this screen'); return; }
     const scr = $('screen-round'), fx = spot[0] / scr.clientWidth, fy = spot[1] / scr.clientHeight;
     state.players.push({ e: takeEmoji(), score: 0, hx: fx, hy: fy, fx, fy, lockUntil: 0, fresh: true });
     sound.click(); vibrate(15);
@@ -2389,7 +2466,7 @@ p{margin:0}
   }
   function renderPads() {
     const layer = $('pads'), scr = $('screen-round'), W = scr.clientWidth, H = scr.clientHeight;
-    scr.style.setProperty('--pd', (2 * padR()) + 'px');
+    sizeSpots();
     layer.textContent = ''; padEls.length = 0;
     if (!seats) return;
     state.players.forEach((p, i) => {
@@ -2402,9 +2479,18 @@ p{margin:0}
       b.style.setProperty('--rot', edge + 'deg');
       const cap = document.createElement('span'); cap.className = 'cap';
       const pe = document.createElement('span'); pe.className = 'pe'; pe.textContent = p.e; cap.appendChild(pe);
-      const sc = document.createElement('span'); sc.className = 'chip ps'; sc.textContent = p.score; sc.hidden = state.phase === 'seats';
+      const setting = state.phase === 'seats';            // while the table is being set, the score chip is a × that takes the spot away
+      const sc = document.createElement('span'); sc.className = 'chip ps' + (setting ? ' x' : ''); sc.textContent = setting ? '×' : p.score;
       b.append(cap, sc); b.setAttribute('aria-label', 'Player ' + p.e + ', ' + p.score);
-      b.addEventListener('pointerdown', (e) => { if (e.button !== 0 && e.pointerType === 'mouse') return; b.classList.add('down'); onPadTap(i); });
+      b.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (state.phase === 'seats') {                      // setting the table: only the × takes a spot away; a touch anywhere else on it is a neighbor arriving
+          if (state.paused) return;
+          const x = sc.getBoundingClientRect(), at = scr.getBoundingClientRect();
+          if (e.clientX < x.left - 5 || e.clientX > x.right + 5 || e.clientY < x.top - 5 || e.clientY > x.bottom + 5) { addSeat(e.clientX - at.left, e.clientY - at.top); return; }
+        }
+        b.classList.add('down'); onPadTap(i);
+      });
       const up = () => b.classList.remove('down');
       b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
       b.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -2418,14 +2504,34 @@ p{margin:0}
     if (!seats) return;
     const scr = $('screen-round'), W = scr.clientWidth, H = scr.clientHeight;
     if (scr.hidden || !W || !H) return;
+    scr.classList.remove('notop'); scr.style.removeProperty('--arena');      // measure with all the room kept for spots
     state.keep = keepOuts();
     const mine = state.players.filter(p => p.hx != null);
     for (const p of mine) p.fx = null;                    // lift them all, then put each back as near its own place as this layout allows
+    let stuck = false;
     for (const p of mine) {
-      const s = settleSeat(p.hx * W, p.hy * H, p) || [p.hx * W, p.hy * H];
-      p.fx = s[0] / W; p.fy = s[1] / H;
+      const s = settleSeat(p.hx * W, p.hy * H, p);
+      if (!s) stuck = true;
+      p.fx = (s ? s[0] : p.hx * W) / W; p.fy = (s ? s[1] : p.hy * H) / H;
     }
+    if (stuck) { const plan = planRows(null); if (plan) takeRows(plan, false); }      // this layout is tighter: rows hold the most (and each spot still remembers its own place)
+    if (state.phase !== 'seats') trimTable();
     renderPads();
+  }
+  // Once the game is on, the viewer takes back whatever room the spots are not using: the strip along the top if nobody sits there,
+  // and as much of the rows at the bottom as lies above the highest spot.
+  function trimTable() {
+    const scr = $('screen-round'), o = scr.getBoundingClientRect(), W = scr.clientWidth, H = scr.clientHeight, r = padR();
+    if (W > H && H <= 540) return;                        // on its side the spots have a column of their own: nothing to give back
+    const mine = state.players.filter(p => p.fx != null), ys = mine.map(p => p.fy * H);
+    const ask = scr.querySelector('.ask').getBoundingClientRect().top - o.top, view = scr.querySelector('.viewer').getBoundingClientRect().bottom - o.top;
+    const under = ys.filter(y => y > view), foot = parseFloat(getComputedStyle(scr).paddingBottom) || 0;
+    scr.classList.toggle('notop', !ys.some(y => y < ask));
+    scr.style.setProperty('--arena', (under.length ? Math.max(0, H - foot + r - Math.min(...under) + 1) : 0).toFixed(1) + 'px');
+    state.keep = keepOuts();
+    if (mine.some(p => !seatFits(p.fx * W, p.fy * H, p))) {                   // a spot beside the viewer would be covered: keep the room after all
+      scr.classList.remove('notop'); scr.style.removeProperty('--arena'); state.keep = keepOuts();
+    }
   }
   // a locked spot counts itself back in
   function tickPads() {
@@ -2475,19 +2581,20 @@ p{margin:0}
     stopReel(); state.loadToken++;
     state.phase = 'seats'; state.cur = null;
     state.players = state.players.filter(p => p.hx != null);         // only players with a spot sit at this table
+    { const scr = $('screen-round'); scr.classList.remove('notop'); scr.style.removeProperty('--arena'); }      // all the room for spots is back while the table is set
     $('askEyebrow').textContent = 'Set the table';
     $('qText').textContent = 'Touch the screen to make your button';
     $('slide').replaceChildren(); $('slideNo').textContent = 'Players';
-    const lead = $('leader'); lead.hidden = false; lead.className = 'leader wait';
+    const lead = $('leader'); lead.hidden = false; lead.className = 'leader wait seat';
     $('skipBtn').hidden = true; $('giveUp').hidden = true; disarmGiveUp();
-    $('seatStart').hidden = false;
+    $('seatBar').hidden = false;
     show('round', roundPair());
-    paintSeats();
+    sizeSpots(); paintSeats();
     requestAnimationFrame(() => { placePads(); paintSeats(); });
   }
   function paintSeats() {
     const n = state.players.length;
-    $('leadNum').textContent = n ? plural(n, 'player') + ' in\nTouch a spot again to take it away' : 'Lay the phone flat\nOne touch each, anywhere there is room\nThat spot is your button';
+    $('leadNum').textContent = n ? plural(n, 'player') + ' in\nTap × on a spot to take it away' : 'Lay the phone flat\nOne touch each, anywhere there is room\nThat spot is your button';
     $('seatStart').disabled = !n || performance.now() < state.seatHold;          // Start waits a beat after the last spot lands
   }
   function closeSeats() {
@@ -2634,7 +2741,10 @@ p{margin:0}
     const every = PACES[pace] === 2 ? 'two seconds' : PACES[pace] === 3 ? 'three seconds' : PACES[pace] + ' seconds';
     $('rule2b').textContent = autoStart ? 'Watch the slides.' : 'Start the reel.';
     $('rule2').textContent = (autoStart ? 'After a three, two, one, a' : 'One tap on Start, a three, two, one, and a') + ` new slide comes up every ${every}. Nearly all of them are not it.`;
-    $('rule5').textContent = seats ? 'Your spot buzzes and locks for five seconds, counting itself back in. The reel carries on for everyone else.'
+    const lock = LOCK_MS / 1000;                         // the lockout is said in three places, all from the one number
+    $('seatsDesc').textContent = `Everyone touches the screen to make their own button. The game knows who tapped, and a wrong tap locks your spot for ${lock} seconds.`;
+    $('wrongHint').textContent = `With a spot each, a wrong tap locks that spot for ${lock} seconds and the reel carries on.`;
+    $('rule5').textContent = seats ? `Your spot buzzes and locks for ${lock} seconds, counting itself back in. The reel carries on for everyone else.`
       : wrongEnds ? 'The button buzzes, the round is over and nobody scores.' : 'The button buzzes and the tape says what you hit. You sit out the rest of the round.';
     $('rule0').hidden = !seats;
     $('rule3b').textContent = seats ? 'Hit your spot when you see one.' : 'Hit the button when you see one.';
@@ -2656,6 +2766,7 @@ p{margin:0}
     if (p === 'leader') clearTimeout(state.leadTimer);
     disarmQuit();
     $('pauseTitle').textContent = p === 'seats' ? 'Setting the table' : `Round ${state.round} of ${state.total}`;
+    $('pauseSkip').hidden = !(seats && ['loading', 'ready', 'leader', 'slides'].includes(p) && spare().length);      // with a spot each there is no key row, so Skip lives here
     openSheet('pause');
   }
   function resumeGame() {
@@ -2682,7 +2793,7 @@ p{margin:0}
     stopReel(); state.loadToken++; dots.stop(); clearTimeout(state.celeTimer); $('cele').hidden = true; $('late').hidden = true;
     state.paused = false; state.pendingStart = false; closeSheet('pause');
     state.players = []; renderScores(); renderPads();
-    $('seatStart').hidden = true;
+    $('seatBar').hidden = true;
     goHome();
   }
   function disarmQuit() { clearTimeout(state.quitTimer); const q = $('quitBtn'); q.classList.remove('armed'); q.textContent = 'Quit game'; }
@@ -2747,6 +2858,7 @@ p{margin:0}
     $('nextBtn').addEventListener('click', advanceGame);
     $('giveUp').addEventListener('click', armGiveUp);
     $('skipBtn').addEventListener('click', skipIt);
+    $('pauseSkip').addEventListener('click', () => { if (!state.paused) return; state.paused = false; state.pendingStart = false; closeSheet('pause'); skipIt(); });
     $('cele').addEventListener('pointerdown', () => { if (state.phase === 'cele' && performance.now() >= state.celeSkipAt) endCelebration(); });
     $('pauseBtn').addEventListener('click', pauseGame);
     $('resumeBtn').addEventListener('click', resumeGame);
@@ -2754,7 +2866,7 @@ p{margin:0}
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { const s = anySheet(); if (s) closeSheet(s); else if (state.paused) resumeGame(); else pauseGame(); return; }
       if (state.paused || anySheet()) return;
-      if (seats && /^[1-8]$/.test(e.key) && state.players[e.key - 1]) { onPadTap(e.key - 1); return; }     // at a keyboard, spots are the number keys
+      if (seats && state.phase !== 'seats' && /^[1-8]$/.test(e.key) && state.players[e.key - 1]) { onPadTap(e.key - 1); return; }     // at a keyboard, spots are the number keys
       if (e.key !== ' ' && e.key !== 'Enter') return;
       if (state.phase === 'cele') { e.preventDefault(); if (performance.now() >= state.celeSkipAt) endCelebration(); return; }
       if ((state.phase === 'slides' || state.phase === 'after') && document.activeElement !== big) { e.preventDefault(); onBigTap(); }
